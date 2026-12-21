@@ -201,12 +201,13 @@ input:disabled{opacity:.5;background:#e8eeee!important}
 
 <script>
 /* ===== הגדרות ===== */
-// כל הטפסים נשלחים למייל הזה דרך FormSubmit (חינם). בפעם הראשונה יגיע מייל אישור — לוחצים Activate
-const SEND_EMAIL = "a0533170692@gmail.com";
+// השליחה עוברת דרך Google Apps Script (חינם) — המייל עצמו מוגדר בקוד שבגוגל
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWApSlHxf_Eq23UnDjzb8TPB0w345FzAX4X0qaHWfy720YKC1rP9fIlNEVyvr_7NU6dg/exec";
+const SEND_EMAIL = "a0533170692@gmail.com";   // לשליחה החלופית במייל בלבד
 const SEND_WHATSAPP = "";   // מספר בפורמט בינלאומי, למשל 9725XXXXXXXX
 // קישורי הורדה לטפסים הריקים של אלונים (מספר מסמך: כתובת קובץ). ריק = כפתור ההורדה לא יוצג
 const DOC_LINKS = {3:"", 4:"", 5:""};
-const MAX_TOTAL_MB = 9.5;   // גודל כולל מרבי לשליחה אחת (מגבלת FormSubmit: 10MB)
+const MAX_TOTAL_MB = 18;    // גודל כולל מרבי לשליחה אחת (מגבלת Gmail: 25MB כולל קידוד)
 /* =================== */
 
 const DOCS=[
@@ -385,29 +386,29 @@ const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(S
 $("#send").onclick=async()=>{
  const b=$("#send");b.disabled=true;b.textContent="מכין קבצים…";
  try{
-  const fm=document.createElement("form");fm.method="POST";fm.enctype="multipart/form-data";fm.style.display="none";
-  fm.action="https://formsubmit.co/"+SEND_EMAIL;
-  const add=(k,v)=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;fm.appendChild(i)};
   const who=[fullName("hName","hLast"),fullName("wName","wLast")].filter(Boolean).join(" ו");
-  add("_subject","📋 שאלון חדש — "+who);add("_template","table");add("_captcha","false");
-  add("_next",location.href.split(/[?#]/)[0]+"?sent=1");
-  // כל שורה בסיכום הופכת לשורה בטבלה במייל
-  let sec="";const used={};
+  // סיכום מסודר כטבלה במייל
+  const row=(k,v,c)=>`<tr><td style="padding:6px 10px;border-bottom:1px solid #e5e5e5;color:#555;white-space:nowrap">${esc(k)}</td><td style="padding:6px 10px;border-bottom:1px solid #e5e5e5;${c?"color:"+c+";":""}font-weight:600">${esc(v)}</td></tr>`;
+  let html=`<h2 style="color:#0e6b6b;margin:0 0 4px">📋 שאלון חדש — ${esc(who)}</h2><div style="color:#777;margin-bottom:14px">${esc(S.date||"")}</div><table style="border-collapse:collapse;min-width:320px">`;
   text().split("\n").forEach((l,i)=>{l=l.trim();if(!l||i===0)return;
-   if(l==="מסמכים:"){sec="מסמך ";return}
-   const k=l.indexOf(": ");let key=sec+(k>-1?l.slice(0,k):l);const val=k>-1?l.slice(k+2):"✓";
-   while(used[key])key+=" ";used[key]=1;add(key,val)});
+   if(l==="מסמכים:"){html+=`</table><h3 style="color:#0e6b6b;margin:18px 0 6px">מסמכים</h3><table style="border-collapse:collapse;min-width:320px">`;return}
+   const k=l.indexOf(": ");const key=k>-1?l.slice(0,k):l,val=k>-1?l.slice(k+2):"✓";
+   html+=row(key,val,/^חסר/.test(val)?"#c0392b":/^מצורף/.test(val)?"#2f9e6a":"")});
+  html+="</table>";
   // קבצים — כל קובץ נקרא לפי המסמך שלו
-  const dt=new DataTransfer();let total=0,n=0,pending={};
+  const files=[];let total=0,pending={};
   for(const d of visible()){const fs=docs[d.id].files;if(fs.length)pending[d.id]=fs.length;let j=0;
    for(const f0 of fs){const f=await shrink(f0);total+=f.size;j++;
     const ext=(f.name.match(/\.\w+$/)||[""])[0];
-    dt.items.add(new File([f],(lab(d)+d.t).replace(/[\\\/:*?"<>|]/g," ").trim()+(fs.length>1?" "+j:"")+ext,{type:f.type}));n++}}
+    const nm=((lab(d)+d.t).replace(/[\\\/:*?"<>|]/g," ").trim()+" - "+(S.hLast||"")).trim()+(fs.length>1?" "+j:"")+ext;
+    files.push({f,nm})}}
   if(total>MAX_TOTAL_MB*1024*1024){b.disabled=false;b.textContent="שלח את הכול";toast("הקבצים גדולים מדי יחד ("+(total/1048576).toFixed(1)+"MB, מותר עד "+MAX_TOTAL_MB+"MB). נסו לשלוח קבצי PDF קטנים יותר או צילום במקום סריקה");return}
-  if(n){const fi=document.createElement("input");fi.type="file";fi.name="attachment";fi.multiple=true;fi.files=dt.files;fm.appendChild(fi)}
-  S.pendingDocs=pending;save();
+  const payload={subject:"📋 שאלון חדש — "+who,html,files:await Promise.all(files.map(async x=>({name:x.nm,type:x.f.type||"application/octet-stream",data:await b64(x.f)})))};
   b.textContent="שולח… (זה יכול לקחת דקה)";
-  document.body.appendChild(fm);fm.submit();
+  const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(payload)});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok||!j||!j.ok)throw new Error("השרת לא אישר");
+  finish();
  }catch(e){b.disabled=false;b.textContent="שלח את הכול";toast("השליחה נכשלה"+(e&&e.message?" ("+e.message+")":"")+". נסו שוב, או השתמשו בשליחה החלופית");$("#fallback").classList.remove("hide")}
 };
 $("#wa").onclick=()=>{window.open("https://wa.me/"+SEND_WHATSAPP+"?text="+encodeURIComponent(text()),"_blank");setTimeout(finish,600)};
