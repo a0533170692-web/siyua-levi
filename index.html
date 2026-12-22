@@ -186,6 +186,8 @@ label,.lab{font-size:18px}
 .q.sub2{margin-inline-start:0}.hint{padding-inline-start:0}}
 input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid var(--line2);border-radius:var(--r);background:#fff;color:var(--ink);width:100%;direction:ltr;text-align:left}
 .person.mailrow .f{max-width:460px}
+.row3{grid-template-columns:1fr 1.1fr 1.05fr 1fr}
+@media(max-width:700px){.row3{grid-template-columns:1fr 1fr}.row3 .f:last-child{grid-column:auto}.row3 .f:nth-child(4) label{padding-top:1.55em}.row3 label span{display:block}.person input[type=tel]{letter-spacing:0;padding-inline:10px}}
 </style>
 </head>
 <body>
@@ -207,19 +209,21 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 <h2>נתחיל בפרטים</h2><p class="sub">שמות ומספרי זהות, ואחר כך כמה שאלות של לחיצה אחת.</p>
 <input id="date" type="hidden">
 <div class="person"><div class="pt">הבעל</div><div class="row3">
-<div class="f"><label for="hName">שם פרטי</label><input id="hName" type="text" autocomplete="off"><div class="msg"></div></div>
-<div class="f"><label for="hLast">שם משפחה <b>בתעודת זהות</b></label><input id="hLast" type="text" autocomplete="off"><div class="msg"></div></div>
-<div class="f"><label for="hTz">מספר זהות (9 ספרות)</label><input id="hTz" type="tel" inputmode="numeric" maxlength="9"><div class="msg"></div></div></div></div>
+<div class="f"><label for="hName">שם פרטי</label><input id="hName" name="h-given-name" type="text" autocomplete="section-husband given-name"><div class="msg"></div></div>
+<div class="f"><label for="hLast">שם משפחה <b>בתעודת זהות</b></label><input id="hLast" name="h-family-name" type="text" autocomplete="section-husband family-name"><div class="msg"></div></div>
+<div class="f"><label for="hTz">מספר זהות <span>(9 ספרות)</span></label><input id="hTz" type="tel" inputmode="numeric" maxlength="9"><div class="msg"></div></div>
+<div class="f"><label for="hPhone">מספר פלפון</label><input id="hPhone" name="h-tel" type="tel" inputmode="tel" autocomplete="section-husband tel" aria-label="מספר פלפון הבעל"><div class="msg"></div></div></div></div>
 <div class="person"><div class="pt">האישה</div><div class="row3">
-<div class="f"><label for="wName">שם פרטי</label><input id="wName" type="text" autocomplete="off"><div class="msg"></div></div>
-<div class="f"><label for="wLast">שם משפחה <b>בתעודת זהות</b></label><input id="wLast" type="text" autocomplete="off"><div class="msg"></div></div>
-<div class="f"><label for="wTz">מספר זהות (9 ספרות)</label><input id="wTz" type="tel" inputmode="numeric" maxlength="9"><div class="msg"></div></div></div></div>
+<div class="f"><label for="wName">שם פרטי</label><input id="wName" name="w-given-name" type="text" autocomplete="section-wife given-name"><div class="msg"></div></div>
+<div class="f"><label for="wLast">שם משפחה <b>בתעודת זהות</b></label><input id="wLast" name="w-family-name" type="text" autocomplete="section-wife family-name"><div class="msg"></div></div>
+<div class="f"><label for="wTz">מספר זהות <span>(9 ספרות)</span></label><input id="wTz" type="tel" inputmode="numeric" maxlength="9"><div class="msg"></div></div>
+<div class="f"><label for="wPhone">מספר פלפון</label><input id="wPhone" name="w-tel" type="tel" inputmode="tel" autocomplete="section-wife tel" aria-label="מספר פלפון האישה"><div class="msg"></div></div></div></div>
 <div class="person mailrow"><div class="pt">אימייל של הזוג</div>
-<div class="f"><label for="email">כתובת אימייל (לא חובה)</label><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com"><div class="msg"></div></div></div>
+<div class="f"><label for="email">כתובת אימייל (לא חובה)</label><input id="email" type="email" name="email" inputmode="email" autocomplete="section-husband email" autocapitalize="off" spellcheck="false" placeholder="name@example.com"><div class="msg"></div></div></div>
 <div class="person"><div class="pt">המשכיר</div>
 <div class="row2">
 <div class="f"><label for="lName">שם המשכיר</label><div class="withunk"><input id="lName" type="text" autocomplete="off"><button type="button" class="small unk" data-for="lName">לא יודע</button></div></div>
-<div class="f"><label for="lTz">מספר זהות המשכיר (9 ספרות)</label><div class="withunk"><input id="lTz" type="tel" inputmode="numeric" maxlength="9"><button type="button" class="small unk" data-for="lTz">לא יודע</button><div class="msg"></div></div></div>
+<div class="f"><label for="lTz">מספר זהות המשכיר (9 ספרות)</label><div class="withunk"><input id="lTz" autocomplete="off" type="tel" inputmode="numeric" maxlength="9"><button type="button" class="small unk" data-for="lTz">לא יודע</button><div class="msg"></div></div></div>
 </div></div>
 <div class="sec">שאלות מהירות</div>
 <div class="qs">
@@ -307,7 +311,7 @@ let S={},docs={},step=0;
 
 // שחזור שמירה אוטומטית
 try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
-const FIELDS=["email","hName","hLast","hTz","wName","wLast","wTz","date","kids","lName","lTz","reason","birthDate","buildDate","benefitText","notes"];
+const FIELDS=["email","hPhone","wPhone","hName","hLast","hTz","wName","wLast","wTz","date","kids","lName","lTz","reason","birthDate","buildDate","benefitText","notes"];
 FIELDS.forEach(f=>{const el=$("#"+f);if(S[f])el.value=S[f];el.addEventListener("input",()=>{S[f]=el.value;save();prog()})});
 document.querySelectorAll(".stepper button").forEach(b=>b.onclick=()=>{const k=$("#kids");k.value=Math.max(0,Math.min(30,(+k.value||0)+(+b.dataset.d)));k.dispatchEvent(new Event("input"))});
 document.querySelectorAll(".unk").forEach(b=>{const id=b.dataset.for,el=$("#"+id),k=id+"Unk";
@@ -343,6 +347,9 @@ mkChips(BT,$("#benefitChips"));mkChips(BS,$("#benefitSub"));benefitUI();
 const validTz=v=>/^\d{9}$/.test(v);
 ["hTz","wTz","lTz","kids"].forEach(id=>$("#"+id).addEventListener("input",e=>{const v=e.target.value.replace(/\D/g,"");if(v!==e.target.value){e.target.value=v;S[id]=v;save()}}));
 
+["hPhone","wPhone"].forEach(id=>$("#"+id).addEventListener("input",e=>{const v=e.target.value.replace(/\D/g,"").replace(/^(00)?9720?/,"0").slice(0,10);if(v!==e.target.value){e.target.value=v;S[id]=v;save()}}));
+// מילוי אוטומטי של הדפדפן: גם אם נשלח רק אירוע change, הערך נשמר
+FIELDS.forEach(f=>$("#"+f).addEventListener("change",e=>{if((S[f]||"")!==e.target.value)e.target.dispatchEvent(new Event("input"))}));
 // אנטר עובר לתיבה או לשאלה הבאה
 function nextStop(from){
  const stops=[...document.querySelectorAll("#s0 input:not([type=hidden]),#s0 textarea,#s0 .yn")].filter(e=>e.offsetParent&&!e.disabled);
@@ -361,11 +368,12 @@ $("#s0").addEventListener("keydown",e=>{
  const b=bs[Math.max(0,Math.min(bs.length-1,bs.indexOf(e.target)+d))];b.focus();if(box.dataset.k)b.click()});
 
 function mark(el,bad,text){el.classList.toggle("err",bad);const m=el.parentNode.querySelector(".msg");if(m)m.textContent=bad?text:""}
-["hName","hLast","hTz","wName","wLast","wTz","lTz","email"].forEach(id=>$("#"+id).addEventListener("input",e=>mark(e.target,false,"")));
+["hName","hLast","hTz","wName","wLast","wTz","lTz","email","hPhone","wPhone"].forEach(id=>$("#"+id).addEventListener("input",e=>mark(e.target,false,"")));
 function validate0(){
  let first=null;
  [["hName","נא למלא שם פרטי"],["hLast","נא למלא שם משפחה"],["wName","נא למלא שם פרטי"],["wLast","נא למלא שם משפחה"]].forEach(([id,m])=>{const el=$("#"+id);const bad=el.value.trim().length<2;mark(el,bad,m);if(bad&&!first)first=el});
  ["hTz","wTz"].forEach(id=>{const el=$("#"+id);const bad=!validTz(el.value);mark(el,bad,"מספר זהות חייב להכיל 9 ספרות");if(bad&&!first)first=el});
+ ["hPhone","wPhone"].forEach(id=>{const el=$("#"+id);const bad=!!el.value&&!/^(0[57]\d{8}|0[23489]\d{7})$/.test(el.value);mark(el,bad,"מספר הפלפון לא תקין");if(bad&&(!first||el.compareDocumentPosition(first)&4))first=el});
  const em=$("#email"),ev=em.value.trim(),eb=!!ev&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev);mark(em,eb,"כתובת האימייל לא תקינה");if(eb&&!first)first=em;
  const lt=$("#lTz");
  if(!S.lTzUnk&&lt.value&&!validTz(lt.value)){mark(lt,true,"מספר זהות חייב להכיל 9 ספרות");if(!first)first=lt}else mark(lt,false,"");
@@ -443,6 +451,7 @@ $("#back").onclick=()=>show(step-1);
 
 function summary(){
  const v=visible();let h=`<div><b>הבעל</b><span>${esc(fullName("hName","hLast"))} · ${esc(S.hTz||"")}</span></div><div><b>האישה</b><span>${esc(fullName("wName","wLast"))} · ${esc(S.wTz||"")}</span></div>`;
+ [["פלפון הבעל",S.hPhone],["פלפון האישה",S.wPhone]].forEach(([k,x])=>{if(x)h+=`<div><b>${k}</b><span dir="ltr">${esc(x)}</span></div>`});
  if((S.email||"").trim())h+=`<div><b>אימייל</b><span dir="ltr" style="overflow-wrap:anywhere">${esc(S.email.trim())}</span></div>`;
  v.forEach(d=>{const s=docs[d.id];h+=`<div><span>${lab(d)}${d.t}</span>${s.files.length?`<span class="tag ok">${s.files.length} קבצים</span>`:(S.sentDocs||{})[d.id]?`<span class="tag ok">נשלח קודם</span>`:`<span class="tag miss">חסר</span>`}</div>`});
  $("#sum").innerHTML=h;
@@ -451,6 +460,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function text(){
  const v=visible();let t=`שאלון · ${S.date||""}\n`;
  t+=`הבעל: ${fullName("hName","hLast")} · מ.ז. ${S.hTz||""}\nהאישה: ${fullName("wName","wLast")} · מ.ז. ${S.wTz||""}\n`;
+ if(S.hPhone)t+=`פלפון הבעל: ${S.hPhone}\n`;if(S.wPhone)t+=`פלפון האישה: ${S.wPhone}\n`;
  if((S.email||"").trim())t+=`אימייל של הזוג: ${S.email.trim()}\n`;
  t+=`המשכיר: ${S.lNameUnk?"לא יודע":(S.lName||"—")} · מ.ז. ${S.lTzUnk?"לא יודע":(S.lTz||"—")}\n`;
  const f=[["מס׳ ילדים",S.kids],["חברת טיפול",S.company],["הגיש בקשה לסיוע בשכר דירה",S.used],["סיבה",["עבר לחקירה","סורב"].includes(S.used)?S.reason:""],["בעל עובד",S.husbandWorks],["אישה עובדת",S.wifeWorks],["דירה בבניה",S.building==="כן"?"כן — תאריך אכלוס "+(S.buildDate||"?"):S.building],["האישה בהריון",S.preg==="כן"?"כן — חודש "+(S.pregMonths||"?"):S.preg],["לידה ב-10 החודשים האחרונים",S.birth==="כן"?"כן — תאריך "+(S.birthDate||"?"):S.birth],["קצבה מביטוח לאומי / דמי אבטלה / קצבה אחרת",S.benefits==="כן"?"כן — "+[(S.benefitTypes||[]).join(", "),(S.benefitTypes||[]).includes("אחר")?S.benefitText:""].filter(Boolean).join(" · "):S.benefits]];
