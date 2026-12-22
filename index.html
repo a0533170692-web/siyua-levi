@@ -188,20 +188,14 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 .person.mailrow .f{max-width:460px}
 .row3{grid-template-columns:1fr 1.1fr 1.05fr 1fr}
 @media(max-width:700px){.row3{grid-template-columns:1fr 1fr}.row3 .f:last-child{grid-column:auto}.row3 .f:nth-child(4) label{padding-top:1.55em}.row3 label span{display:block}.person input[type=tel]{letter-spacing:0;padding-inline:10px}}
-/* קופסת תנאי העמלה */
-.fee{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink);box-shadow:0 24px 70px rgba(6,40,41,.35)}
-.fee::backdrop{background:rgba(6,40,41,.6)}
-.fee h2{background:var(--main2);color:#fff;padding:18px 26px;margin:0;font-size:26px;outline:none}
-.fee .in{padding:20px 26px 24px}
-.fee p{margin:0 0 14px}
-.fee ul{list-style:none;margin:0 0 16px;padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden}
-.fee li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 16px;border-bottom:1px solid var(--line)}
-.fee li:last-child{border:0}
-.fee li b{flex:none;font-size:20px;color:var(--main)}
-.fee .cash{background:#fff6df;border-radius:12px;padding:12px 16px;font-weight:600}
-.fee .sendrow{margin-top:18px}
-.fee .sendrow .btn.g{flex:0 1 auto;min-width:0}
-@media(max-width:700px){.fee h2{padding:14px 18px;font-size:23px}.fee .in{padding:16px 18px 18px}.fee .sendrow .btn{flex:1 1 100%!important}}
+/* אישור תנאי התשלום */
+.terms{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0 0 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:400;line-height:1.5;color:var(--mut);cursor:pointer}
+.terms b{color:var(--ink);font-weight:600}
+.terms input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--main);cursor:pointer}
+.terms input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.terms:has(:checked){border-color:var(--ok);background:#f4fbf7}
+#termsMsg{margin:-8px 0 12px}
+#termsMsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -271,6 +265,8 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 <section id="s2" class="hide">
 <h2>הכול מוכן לשליחה</h2><p class="sub">סקירה אחרונה, ושולחים.</p>
 <div class="sum" id="sum"></div>
+<label class="terms" id="terms"><input type="checkbox" id="agree" autocomplete="off" aria-describedby="termsMsg"><span><b>אני מסכים לתנאי התשלום:</b> אם הבקשה תאושר ויתחילו להתקבל כספי הסיוע, העמלה עבור הטיפול היא 3 חודשי סיוע לזוג ללא ילדים, או 2.5 חודשי סיוע לזוג עם ילד אחד ומעלה. אם מתקבל תשלום רטרואקטיבי של 3 חודשים, העמלה היא 3 חודשי סיוע. התשלום במזומן, בעת קבלת האישור.</span></label>
+<div class="msg" id="termsMsg" role="alert"></div>
 <div class="sendrow">
 <button class="btn p" id="send">שלח את הכול</button>
 </div>
@@ -289,19 +285,6 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 <button class="btn g hide" id="back">חזרה</button>
 <button class="btn p" id="next">המשך</button>
 </div></div>
-
-<dialog class="fee" id="fee" aria-labelledby="feeT">
-<h2 id="feeT" tabindex="-1" autofocus>שימו לב — תנאי התשלום</h2>
-<div class="in">
-<p>אם הבקשה תאושר ותתחילו לקבל את כספי הסיוע, תחויבו בתשלום עמלה עבור הטיפול, לפי הפירוט הבא:</p>
-<ul>
-<li><span>זוג ללא ילדים</span><b>3 חודשי סיוע</b></li>
-<li><span>זוג עם ילד אחד ומעלה</span><b>2.5 חודשי סיוע</b></li>
-<li><span>אם מתקבל תשלום רטרואקטיבי של 3 חודשים</span><b>3 חודשי סיוע</b></li>
-</ul>
-<p class="cash">התשלום במזומן, בעת קבלת האישור.</p>
-<div class="sendrow"><button type="button" class="btn p" id="feeOk">קראנו ומאשרים, לשלוח</button><button type="button" class="btn g" id="feeNo">חזרה</button></div>
-</div></dialog>
 
 <script>
 /* ===== הגדרות ===== */
@@ -492,7 +475,7 @@ function text(){
 
 // ===== שליחה =====
 function finish(){
- $("#done").classList.remove("hide");$("#send").classList.add("hide");$("#fallback").classList.add("hide");
+ $("#done").classList.remove("hide");$("#terms").classList.add("hide");$("#send").classList.add("hide");$("#fallback").classList.add("hide");
  visible().forEach(d=>{const n=docs[d.id].files.length;if(n){S.sentDocs=S.sentDocs||{};S.sentDocs[d.id]=(S.sentDocs[d.id]||0)+n}docs[d.id].files=[]});S.sentAt=new Date().toLocaleDateString("he-IL");save();
  $("#bar").style.width="100%";
  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const c=["#0e6b6b","#e8a92b","#2f9e6a","#7fc8c2"];
@@ -508,9 +491,12 @@ function shrink(f){return new Promise(res=>{
   c.toBlob(b=>{URL.revokeObjectURL(u);res(b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):f)},"image/jpeg",.7)};
  im.onerror=()=>{URL.revokeObjectURL(u);res(f)};im.src=u})}
 const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
-$("#send").onclick=()=>$("#fee").showModal();
-$("#feeNo").onclick=()=>$("#fee").close();
-$("#feeOk").onclick=()=>{$("#fee").close();S.feeOk=new Date().toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});save();doSend()};
+// בלי סימון ההסכמה לתנאים אי אפשר לשלוח
+function agreed(){const c=$("#agree"),ok=c.checked;$("#terms").classList.toggle("err",!ok);$("#termsMsg").textContent=ok?"":"כדי לשלוח צריך לסמן ✓ בתיבת ההסכמה לתנאים";
+ if(ok){S.feeOk=new Date().toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});save()}else c.focus();return ok}
+$("#agree").checked=false;
+$("#agree").onchange=()=>{$("#terms").classList.remove("err");$("#termsMsg").textContent="";if(!$("#agree").checked){delete S.feeOk;save()}};
+$("#send").onclick=()=>{if(agreed())doSend()};
 const doSend=async()=>{
  const b=$("#send");b.disabled=true;b.textContent="מכין קבצים…";
  try{
@@ -538,9 +524,9 @@ const doSend=async()=>{
   finish();
  }catch(e){b.disabled=false;b.textContent="שלח את הכול";toast("השליחה נכשלה"+(e&&e.message?" ("+e.message+")":"")+". נסו שוב, או השתמשו בשליחה החלופית");$("#fallback").classList.remove("hide")}
 };
-$("#wa").onclick=()=>{window.open("https://wa.me/"+SEND_WHATSAPP+"?text="+encodeURIComponent(text()),"_blank");setTimeout(finish,600)};
-$("#mail").onclick=()=>{location.href="mailto:"+SEND_EMAIL+"?subject="+encodeURIComponent("שאלון — "+fullName("hLast","hName"))+"&body="+encodeURIComponent(text());setTimeout(finish,600)};
-$("#again").onclick=()=>{$("#done").classList.add("hide");$("#send").classList.remove("hide");$("#send").disabled=false;$("#send").textContent="שלח את הכול";$(".nav").classList.remove("hide");show(0)};
+$("#wa").onclick=()=>{if(!agreed())return;window.open("https://wa.me/"+SEND_WHATSAPP+"?text="+encodeURIComponent(text()),"_blank");setTimeout(finish,600)};
+$("#mail").onclick=()=>{if(!agreed())return;location.href="mailto:"+SEND_EMAIL+"?subject="+encodeURIComponent("שאלון — "+fullName("hLast","hName"))+"&body="+encodeURIComponent(text());setTimeout(finish,600)};
+$("#again").onclick=()=>{$("#done").classList.add("hide");$("#terms").classList.remove("hide");$("#agree").checked=false;delete S.feeOk;save();$("#send").classList.remove("hide");$("#send").disabled=false;$("#send").textContent="שלח את הכול";$(".nav").classList.remove("hide");show(0)};
 $("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text()],{type:"text/plain;charset=utf-8"}));a.download="שאלון.txt";a.click()};
 
 function toast(m){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","alert");t.style.cssText="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#17262c;color:#fff;padding:12px 20px;border-radius:6px;z-index:100;max-width:90vw;text-align:center";document.body.appendChild(t)}
