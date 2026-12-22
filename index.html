@@ -6,7 +6,7 @@
 <title>שאלון ומסמכים</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#17262c;--mut:#5b6b72;--bg:#f2f5f5;--card:#fff;--line:#d9e1e2;--line2:#b9c6c8;--main:#12494c;--main2:#0c3538;--tint:#edf3f3;--gold:#a8813f;--ok:#2b7a55;--bad:#b0402e;--r:6px;--serif:"Frank Ruhl Libre","David Libre",David,serif}
 *{box-sizing:border-box}
@@ -127,6 +127,60 @@ button:focus-visible,.drop:focus-visible,a:focus-visible{outline:2px solid var(-
 .hint{padding-inline-start:0}
 .nav .btn.p{flex:1;min-width:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== נוחות קריאה ומילוי ===== */
+:root{--ink:#10262b;--mut:#40555c;--bg:#eaf3f2;--line:#cfdedd;--line2:#8fa9aa;--main:#0d6766;--main2:#0a4f50;--tint:#f0f7f6;--ok:#1f7d52;--r:12px;--serif:Assistant,"Segoe UI",Arial,sans-serif}
+body{font-size:18px}
+.top{background:var(--main2);border:0;padding:16px 24px 26px}
+h1{font-weight:700;margin:4px 0}
+.lead{font-size:18px;color:#eaf4f3;max-width:46em}.time{font-size:16px;color:#ffdf9a;font-weight:600;margin-top:6px}
+main{padding-top:20px}
+.card{border-radius:20px;border:0;padding:26px 30px 32px}
+#hello{font-size:17px}
+.stp{font-size:18px;font-weight:600}.stp::before{width:34px;height:34px;font-size:17px;border-width:2px}
+.bar{height:10px;border-radius:9px;overflow:hidden;margin:16px 0 26px}.bar i{background:var(--ok);border-radius:9px}
+h2{font-size:30px;font-weight:700}.sub{font-size:18px}
+input[type=text],input[type=tel],input[type=date],textarea{font-size:19px;border-width:2px;padding:9px 13px}
+input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(13,103,102,.22)}
+input:disabled{opacity:1;background:#e3ebea}
+.msg{font-size:15px;font-weight:600}
+.person{display:block;background:var(--tint);border:0;border-radius:16px;padding:14px 18px 18px;margin-bottom:12px}
+.pt{font-size:22px;font-weight:700;padding:0 0 6px}
+.person label{font-size:16px;font-weight:600;color:var(--ink)}.person label b{font-weight:700;color:var(--main)}
+.person input,.withunk .small{height:50px}
+.sec,#s0>.sec{font-size:25px;font-weight:700;border:0;padding:0;margin:28px 0 12px}
+.qs{gap:10px}
+.q,.q:last-child{background:var(--tint);border:0;border-radius:16px;padding:14px 18px}
+.q.sub2{background:#fff6df;border-radius:16px;margin:-4px 0 4px;margin-inline-start:22px;padding:14px 18px}
+.qt{font-size:19px}
+.q:not(.sub2):has(.sel) .qt::before{content:"✓";color:var(--ok);font-weight:700;margin-inline-end:8px}
+.yn{gap:8px}
+.yn button{font-size:18px;min-width:84px;min-height:48px;padding:8px 18px;border-width:2px;color:var(--ink)}
+.yn.mini{gap:6px}.yn.mini button{width:46px;height:46px;min-height:0}
+.stepper{gap:8px}.stepper button{width:50px;height:50px;border-width:2px;font-size:26px;font-weight:700}
+.stepper input{width:66px!important;height:50px;font-size:22px}
+.doc{border-width:2px;border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.num{width:34px;height:34px;font-size:17px}.dt{font-size:19px}
+.hint{font-size:17px;padding-inline-start:46px}
+.drop{border-width:2px;border-color:var(--main);font-size:18px;padding:11px;background:var(--tint)}
+.drop.over,.drop:hover{background:#d9ecea}
+.small{font-size:17px;border-width:2px;color:var(--ink);min-width:84px}
+.withunk .small{min-width:0}
+.small.on{background:#ffe3a1;border-color:#c08a1c;color:#4a3300}
+.file,.alt{font-size:16px}.file b{font-size:26px;padding:0 10px}.alt{font-size:17px}.alt input{width:22px;height:22px;flex:none}
+label,.lab{font-size:18px}
+.sum{border:0;background:var(--tint);border-radius:16px}.tag{font-size:16px;border-radius:8px}
+.btn{font-size:18px;min-height:56px}.btn.g{border-width:2px}
+.btn.p,.nav .btn.p{flex:1;font-size:21px}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:99;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+@media(max-width:700px){
+.card{padding:18px 12px 22px}.lead,.sub{font-size:17px}
+.stp{font-size:16px;gap:6px}.stp::before{width:30px;height:30px}
+.person,.q,.q:last-child{padding:14px}
+.person label{font-size:15px}.row3 label{white-space:normal}.row3 .f{justify-content:flex-start}
+.row3 .f label b{display:block}.row3 .f:nth-child(1) label{padding-top:1.55em}
+.q .yn:not(.mini){width:100%}.q .yn:not(.mini) button{flex:1 1 auto;min-width:72px;padding:8px 12px}
+.q.sub2{margin-inline-start:0}.hint{padding-inline-start:0}}
 </style>
 </head>
 <body>
@@ -162,11 +216,10 @@ button:focus-visible,.drop:focus-visible,a:focus-visible{outline:2px solid var(-
 </div></div>
 <div class="sec">שאלות מהירות</div>
 <div class="qs">
-<div class="q"><div class="qt">חברת טיפול</div><div class="yn " data-k="company" data-opts="מילגם|אלונים|מעוף|לא יודע"></div></div>
-<div class="q"><div class="qt">מס׳ ילדים</div><div class="stepper"><button type="button" data-d="-1" aria-label="פחות">−</button><input id="kids" type="text" readonly placeholder="0" aria-label="מס׳ ילדים"><button type="button" data-d="1" aria-label="יותר">+</button></div></div>
+<div class="q"><div class="qt">מס׳ ילדים</div><div class="stepper"><button type="button" data-d="-1" aria-label="פחות">−</button><input id="kids" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="0" aria-label="מס׳ ילדים"><button type="button" data-d="1" aria-label="יותר">+</button></div></div>
 <div class="q"><div class="qt">האם הגשת כבר פעם בקשה לסיוע בשכר דירה?</div><div class="yn " data-k="used" data-opts="כן|לא|עבר לחקירה|סורב"></div></div>
 <div class="q sub2 cond hide" data-if="used=כן|עבר לחקירה|סורב"><div class="qt" style="font-weight:400">את המסמכים שהוגשו מעלים בשלב הבא.</div></div>
-<div class="q sub2 cond hide" data-if="used=סורב"><label class="qt" for="reason">מה הסיבה?</label><textarea id="reason" rows="2"></textarea></div>
+<div class="q sub2 cond hide" data-if="used=עבר לחקירה|סורב"><label class="qt" for="reason">מה הסיבה?</label><textarea id="reason" rows="2"></textarea></div>
 <div class="q"><div class="qt">בעל עובד</div><div class="yn " data-k="husbandWorks"></div></div>
 <div class="q"><div class="qt">אישה עובדת</div><div class="yn " data-k="wifeWorks"></div></div>
 <div class="q"><div class="qt">דירה בבניה</div><div class="yn " data-k="building"></div></div>
@@ -178,6 +231,7 @@ button:focus-visible,.drop:focus-visible,a:focus-visible{outline:2px solid var(-
 <div class="q sub2 cond hide" data-if="birth=כן"><label class="qt" for="birthDate">תאריך הלידה האחרונה</label><input id="birthDate" type="date"></div>
 <div class="q"><div class="qt">האם אתם מקבלים קצבה מביטוח לאומי או דמי אבטלה או כל קצבה אחרת?</div><div class="yn " data-k="benefits"></div></div>
 <div class="q sub2 cond hide" data-if="benefits=כן"><div class="qt" style="flex:1 1 100%">איזו קצבה? (אפשר לבחור כמה)</div><div class="yn wrap" id="benefitChips"></div><div id="benefitSubWrap" class="hide" style="flex:1 1 100%"><div class="qt" style="font-weight:400;font-size:14px;margin-bottom:6px">קצבת נכות עבור:</div><div class="yn wrap" id="benefitSub"></div></div><input class="hide" id="benefitText" type="text" placeholder="אחר / פירוט — אפשר לכתוב כאן" aria-label="אחר או פירוט" style="flex:1 1 100%"></div>
+<div class="q"><div class="qt">חברת טיפול</div><div class="yn " data-k="company" data-opts="מילגם|אלונים|מעוף|לא יודע"></div></div>
 </div>
 </section>
 
@@ -280,9 +334,27 @@ mkChips(BT,$("#benefitChips"));mkChips(BS,$("#benefitSub"));benefitUI();
 
 // ת.ז. – בדיקת ספרת ביקורת
 const validTz=v=>/^\d{9}$/.test(v);
-["hTz","wTz","lTz"].forEach(id=>$("#"+id).addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"")}));
+["hTz","wTz","lTz","kids"].forEach(id=>$("#"+id).addEventListener("input",e=>{const v=e.target.value.replace(/\D/g,"");if(v!==e.target.value){e.target.value=v;S[id]=v;save()}}));
+
+// אנטר עובר לתיבה או לשאלה הבאה
+function nextStop(from){
+ const stops=[...document.querySelectorAll("#s0 input:not([type=hidden]),#s0 textarea,#s0 .yn")].filter(e=>e.offsetParent&&!e.disabled);
+ const n=stops.find(e=>!e.contains(from)&&(from.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING));
+ const t=!n?$("#next"):n.classList.contains("yn")?(n.querySelector(".sel")||n.querySelector("button")):n;
+ t.focus({preventScroll:true});if(n)t.scrollIntoView({block:"center",behavior:"smooth"});if(t.select&&t.type!=="date")t.select()}
+document.querySelectorAll("#s0 input").forEach(e=>e.enterKeyHint="next");
+$("#s0").addEventListener("keydown",e=>{
+ if(e.key!=="Enter"||e.isComposing)return;const t=e.target;
+ if(t.tagName==="INPUT"){e.preventDefault();nextStop(t)}
+ else if(t.matches(".yn button")){e.preventDefault();if(!e.repeat)nextStop(t)}});
+// בשאלות: חץ ימינה/שמאלה בוחר תשובה, אנטר רק עובר הלאה (כדי שלא תיבחר תשובה בטעות)
+$("#s0").addEventListener("keydown",e=>{
+ const d=e.key==="ArrowLeft"?1:e.key==="ArrowRight"?-1:0;if(!d||!e.target.matches(".yn button"))return;
+ e.preventDefault();const box=e.target.closest(".yn"),bs=[...box.querySelectorAll("button")];
+ const b=bs[Math.max(0,Math.min(bs.length-1,bs.indexOf(e.target)+d))];b.focus();if(box.dataset.k)b.click()});
 
 function mark(el,bad,text){el.classList.toggle("err",bad);const m=el.parentNode.querySelector(".msg");if(m)m.textContent=bad?text:""}
+["hName","hLast","hTz","wName","wLast","wTz","lTz"].forEach(id=>$("#"+id).addEventListener("input",e=>mark(e.target,false,"")));
 function validate0(){
  let first=null;
  [["hName","נא למלא שם פרטי"],["hLast","נא למלא שם משפחה"],["wName","נא למלא שם פרטי"],["wLast","נא למלא שם משפחה"]].forEach(([id,m])=>{const el=$("#"+id);const bad=el.value.trim().length<2;mark(el,bad,m);if(bad&&!first)first=el});
@@ -290,7 +362,7 @@ function validate0(){
  const lt=$("#lTz");
  if(!S.lTzUnk&&lt.value&&!validTz(lt.value)){mark(lt,true,"מספר זהות חייב להכיל 9 ספרות");if(!first)first=lt}else mark(lt,false,"");
  if(first){first.focus();return false}
- if(S.used==="סורב"&&!$("#reason").value.trim()){toast("נא לכתוב מה הסיבה");$("#reason").focus();return false}
+ if(["עבר לחקירה","סורב"].includes(S.used)&&!$("#reason").value.trim()){toast("נא לכתוב מה הסיבה");$("#reason").focus();return false}
  return true;
 }
 
@@ -371,7 +443,7 @@ function text(){
  const v=visible();let t=`שאלון · ${S.date||""}\n`;
  t+=`הבעל: ${fullName("hName","hLast")} · מ.ז. ${S.hTz||""}\nהאישה: ${fullName("wName","wLast")} · מ.ז. ${S.wTz||""}\n`;
  t+=`המשכיר: ${S.lNameUnk?"לא יודע":(S.lName||"—")} · מ.ז. ${S.lTzUnk?"לא יודע":(S.lTz||"—")}\n`;
- const f=[["מס׳ ילדים",S.kids],["חברת טיפול",S.company],["הגיש בקשה לסיוע בשכר דירה",S.used],["סיבה",S.used==="סורב"?S.reason:""],["בעל עובד",S.husbandWorks],["אישה עובדת",S.wifeWorks],["דירה בבניה",S.building==="כן"?"כן — תאריך אכלוס "+(S.buildDate||"?"):S.building],["האישה בהריון",S.preg==="כן"?"כן — חודש "+(S.pregMonths||"?"):S.preg],["לידה ב-10 החודשים האחרונים",S.birth==="כן"?"כן — תאריך "+(S.birthDate||"?"):S.birth],["קצבה מביטוח לאומי / דמי אבטלה / קצבה אחרת",S.benefits==="כן"?"כן — "+[(S.benefitTypes||[]).join(", "),(S.benefitTypes||[]).includes("אחר")?S.benefitText:""].filter(Boolean).join(" · "):S.benefits]];
+ const f=[["מס׳ ילדים",S.kids],["חברת טיפול",S.company],["הגיש בקשה לסיוע בשכר דירה",S.used],["סיבה",["עבר לחקירה","סורב"].includes(S.used)?S.reason:""],["בעל עובד",S.husbandWorks],["אישה עובדת",S.wifeWorks],["דירה בבניה",S.building==="כן"?"כן — תאריך אכלוס "+(S.buildDate||"?"):S.building],["האישה בהריון",S.preg==="כן"?"כן — חודש "+(S.pregMonths||"?"):S.preg],["לידה ב-10 החודשים האחרונים",S.birth==="כן"?"כן — תאריך "+(S.birthDate||"?"):S.birth],["קצבה מביטוח לאומי / דמי אבטלה / קצבה אחרת",S.benefits==="כן"?"כן — "+[(S.benefitTypes||[]).join(", "),(S.benefitTypes||[]).includes("אחר")?S.benefitText:""].filter(Boolean).join(" · "):S.benefits]];
  f.forEach(([k,x])=>{if(x)t+=`${k}: ${x}\n`});
  t+="\nמסמכים:\n";v.forEach(d=>{const s=docs[d.id];const pv=(S.sentDocs||{})[d.id];t+=`${lab(d)}${d.t}: ${s.files.length?"מצורף ("+s.files.length+")"+(pv?" + נשלחו קודם "+pv:""):pv?"נשלח קודם ("+pv+")":"חסר"}${s.alt?" · אבטלה/קצבה אחרת":""}\n`});
  if(S.notes)t+=`\nהערות: ${S.notes}\n`;return t;
@@ -382,6 +454,8 @@ function finish(){
  $("#done").classList.remove("hide");$("#send").classList.add("hide");$("#fallback").classList.add("hide");
  visible().forEach(d=>{const n=docs[d.id].files.length;if(n){S.sentDocs=S.sentDocs||{};S.sentDocs[d.id]=(S.sentDocs[d.id]||0)+n}docs[d.id].files=[]});S.sentAt=new Date().toLocaleDateString("he-IL");save();
  $("#bar").style.width="100%";
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const c=["#0e6b6b","#e8a92b","#2f9e6a","#7fc8c2"];
+  for(let i=0;i<60;i++){const e=document.createElement("i");e.className="conf";e.style.left=Math.random()*100+"vw";e.style.background=c[i%4];e.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3600)}}
  $(".nav").classList.add("hide");
 }
 // הקטנת תמונות גדולות לפני שליחה (חוסך זמן העלאה, נשאר קריא)
