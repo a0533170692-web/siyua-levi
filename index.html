@@ -188,6 +188,20 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 .person.mailrow .f{max-width:460px}
 .row3{grid-template-columns:1fr 1.1fr 1.05fr 1fr}
 @media(max-width:700px){.row3{grid-template-columns:1fr 1fr}.row3 .f:last-child{grid-column:auto}.row3 .f:nth-child(4) label{padding-top:1.55em}.row3 label span{display:block}.person input[type=tel]{letter-spacing:0;padding-inline:10px}}
+/* קופסת תנאי העמלה */
+.fee{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink);box-shadow:0 24px 70px rgba(6,40,41,.35)}
+.fee::backdrop{background:rgba(6,40,41,.6)}
+.fee h2{background:var(--main2);color:#fff;padding:18px 26px;margin:0;font-size:26px;outline:none}
+.fee .in{padding:20px 26px 24px}
+.fee p{margin:0 0 14px}
+.fee ul{list-style:none;margin:0 0 16px;padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.fee li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.fee li:last-child{border:0}
+.fee li b{flex:none;font-size:20px;color:var(--main)}
+.fee .cash{background:#fff6df;border-radius:12px;padding:12px 16px;font-weight:600}
+.fee .sendrow{margin-top:18px}
+.fee .sendrow .btn.g{flex:0 1 auto;min-width:0}
+@media(max-width:700px){.fee h2{padding:14px 18px;font-size:23px}.fee .in{padding:16px 18px 18px}.fee .sendrow .btn{flex:1 1 100%!important}}
 </style>
 </head>
 <body>
@@ -218,8 +232,8 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 <div class="f"><label for="wLast">שם משפחה <b>בתעודת זהות</b></label><input id="wLast" name="w-family-name" type="text" autocomplete="section-wife family-name"><div class="msg"></div></div>
 <div class="f"><label for="wTz">מספר זהות <span>(9 ספרות)</span></label><input id="wTz" type="tel" inputmode="numeric" maxlength="9"><div class="msg"></div></div>
 <div class="f"><label for="wPhone">מספר פלפון</label><input id="wPhone" name="w-tel" type="tel" inputmode="tel" autocomplete="section-wife tel" aria-label="מספר פלפון האישה"><div class="msg"></div></div></div></div>
-<div class="person mailrow"><div class="pt">אימייל של הזוג</div>
-<div class="f"><label for="email">כתובת אימייל (לא חובה)</label><input id="email" type="email" name="email" inputmode="email" autocomplete="section-husband email" autocapitalize="off" spellcheck="false" placeholder="name@example.com"><div class="msg"></div></div></div>
+<div class="person mailrow"><div class="pt">מייל</div>
+<div class="f"><label for="email">כתובת מייל</label><input id="email" type="email" name="email" inputmode="email" autocomplete="section-husband email" autocapitalize="off" spellcheck="false" placeholder="name@example.com"><div class="msg"></div></div></div>
 <div class="person"><div class="pt">המשכיר</div>
 <div class="row2">
 <div class="f"><label for="lName">שם המשכיר</label><div class="withunk"><input id="lName" type="text" autocomplete="off"><button type="button" class="small unk" data-for="lName">לא יודע</button></div></div>
@@ -276,6 +290,19 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 <button class="btn p" id="next">המשך</button>
 </div></div>
 
+<dialog class="fee" id="fee" aria-labelledby="feeT">
+<h2 id="feeT" tabindex="-1" autofocus>שימו לב — תנאי התשלום</h2>
+<div class="in">
+<p>אם הבקשה תאושר ותתחילו לקבל את כספי הסיוע, תחויבו בתשלום עמלה עבור הטיפול, לפי הפירוט הבא:</p>
+<ul>
+<li><span>זוג ללא ילדים</span><b>3 חודשי סיוע</b></li>
+<li><span>זוג עם ילד אחד ומעלה</span><b>2.5 חודשי סיוע</b></li>
+<li><span>אם מתקבל תשלום רטרואקטיבי של 3 חודשים</span><b>3 חודשי סיוע</b></li>
+</ul>
+<p class="cash">התשלום במזומן, בעת קבלת האישור.</p>
+<div class="sendrow"><button type="button" class="btn p" id="feeOk">קראנו ומאשרים, לשלוח</button><button type="button" class="btn g" id="feeNo">חזרה</button></div>
+</div></dialog>
+
 <script>
 /* ===== הגדרות ===== */
 // השליחה עוברת דרך Google Apps Script (חינם) — המייל עצמו מוגדר בקוד שבגוגל
@@ -299,8 +326,6 @@ const DOCS=[
  {id:"prev",t:"המסמכים שהוגשו",sec:"הגיש פעם",when:s=>["כן","עבר לחקירה","סורב"].includes(s.used)},
  {id:11,t:"אישור דמי לידה",sec:"אחרי לידה",when:s=>s.birth==="כן"},
  {id:16,t:"אישור הריון",sec:"הריון",when:s=>s.preg==="כן"},
- {id:14,t:"אישור מעסיק",sec:"תיקי ועדה",when:s=>s.committee==="כן"},
- {id:15,t:"מכתב בקשה",sec:"תיקי ועדה",when:s=>s.committee==="כן"},
  {id:"12a",n:12,t:"חוזה רכישה — 4 הדפים הראשונים",sec:"בעלי דירה בבניה",when:s=>s.building==="כן"},
  {id:"12b",n:12,t:"חוזה רכישה — 4 הדפים האחרונים",sec:"בעלי דירה בבניה",when:s=>s.building==="כן"},
  {id:13,t:"צפי אכלוס",sec:"בעלי דירה בבניה",when:s=>s.building==="כן"}
@@ -373,8 +398,8 @@ function validate0(){
  let first=null;
  [["hName","נא למלא שם פרטי"],["hLast","נא למלא שם משפחה"],["wName","נא למלא שם פרטי"],["wLast","נא למלא שם משפחה"]].forEach(([id,m])=>{const el=$("#"+id);const bad=el.value.trim().length<2;mark(el,bad,m);if(bad&&!first)first=el});
  ["hTz","wTz"].forEach(id=>{const el=$("#"+id);const bad=!validTz(el.value);mark(el,bad,"מספר זהות חייב להכיל 9 ספרות");if(bad&&!first)first=el});
- ["hPhone","wPhone"].forEach(id=>{const el=$("#"+id);const bad=!!el.value&&!/^(0[57]\d{8}|0[23489]\d{7})$/.test(el.value);mark(el,bad,"מספר הפלפון לא תקין");if(bad&&(!first||el.compareDocumentPosition(first)&4))first=el});
- const em=$("#email"),ev=em.value.trim(),eb=!!ev&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev);mark(em,eb,"כתובת האימייל לא תקינה");if(eb&&!first)first=em;
+ ["hPhone","wPhone"].forEach(id=>{const el=$("#"+id);const bad=!/^(0[57]\d{8}|0[23489]\d{7})$/.test(el.value);mark(el,bad,el.value?"מספר הפלפון לא תקין":"נא למלא מספר פלפון");if(bad&&(!first||el.compareDocumentPosition(first)&4))first=el});
+ const em=$("#email"),ev=em.value.trim(),eb=!!ev&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev);mark(em,eb,"כתובת המייל לא תקינה");if(eb&&!first)first=em;
  const lt=$("#lTz");
  if(!S.lTzUnk&&lt.value&&!validTz(lt.value)){mark(lt,true,"מספר זהות חייב להכיל 9 ספרות");if(!first)first=lt}else mark(lt,false,"");
  if(first){first.focus();return false}
@@ -383,15 +408,10 @@ function validate0(){
 }
 
 // ===== מסמכים =====
-function visible(){const st={...S,preg:S.preg,committee:S.committee};return DOCS.filter(d=>!d.when||d.when(st))}
+function visible(){const st=S;return DOCS.filter(d=>!d.when||d.when(st))}
 function renderDocs(){
  const box=$("#docs");box.innerHTML="";
  let last="";
- // בוררים לתוספות
- const extra=document.createElement("div");extra.className="sum";
- extra.innerHTML='<div><span>יש תיק ועדה</span><span class="yn" data-x="committee" style="width:150px"></span></div>';
- box.appendChild(extra);
- extra.querySelectorAll(".yn").forEach(b=>{const k=b.dataset.x;["כן","לא"].forEach(v=>{const x=document.createElement("button");x.type="button";x.textContent=v;if(S[k]===v)x.classList.add("sel");x.onclick=()=>{S[k]=v;save();renderDocs();prog()};b.appendChild(x)})});
  visible().forEach(d=>{
   if(d.sec&&d.sec!==last){const h=document.createElement("div");h.className="sec";h.textContent=d.sec;box.appendChild(h)}
   last=d.sec||"";
@@ -426,10 +446,10 @@ const done=d=>{const s=docs[d.id];return (S.sentDocs||{})[d.id]||(s&&(s.files.le
 
 // ===== התקדמות וניווט =====
 function prog(){
- const need=["hName","hLast","hTz","wName","wLast","wTz"].filter(k=>S[k]&&S[k].trim()).length;
+ const need=["hName","hLast","hTz","hPhone","wName","wLast","wTz","wPhone"].filter(k=>S[k]&&S[k].trim()).length;
  const yn=["used","husbandWorks","wifeWorks","building","preg","birth","benefits"].filter(k=>S[k]).length;
  const d=visible();const dd=d.filter(done).length;
- const p=(need/6*20)+(yn/7*10)+(dd/d.length*60)+(step===2?10:0);
+ const p=(need/8*20)+(yn/7*10)+(dd/d.length*60)+(step===2?10:0);
  $("#bar").style.width=Math.min(100,p)+"%";
 }
 function show(n){
@@ -452,7 +472,7 @@ $("#back").onclick=()=>show(step-1);
 function summary(){
  const v=visible();let h=`<div><b>הבעל</b><span>${esc(fullName("hName","hLast"))} · ${esc(S.hTz||"")}</span></div><div><b>האישה</b><span>${esc(fullName("wName","wLast"))} · ${esc(S.wTz||"")}</span></div>`;
  [["פלפון הבעל",S.hPhone],["פלפון האישה",S.wPhone]].forEach(([k,x])=>{if(x)h+=`<div><b>${k}</b><span dir="ltr">${esc(x)}</span></div>`});
- if((S.email||"").trim())h+=`<div><b>אימייל</b><span dir="ltr" style="overflow-wrap:anywhere">${esc(S.email.trim())}</span></div>`;
+ if((S.email||"").trim())h+=`<div><b>מייל</b><span dir="ltr" style="overflow-wrap:anywhere">${esc(S.email.trim())}</span></div>`;
  v.forEach(d=>{const s=docs[d.id];h+=`<div><span>${lab(d)}${d.t}</span>${s.files.length?`<span class="tag ok">${s.files.length} קבצים</span>`:(S.sentDocs||{})[d.id]?`<span class="tag ok">נשלח קודם</span>`:`<span class="tag miss">חסר</span>`}</div>`});
  $("#sum").innerHTML=h;
 }
@@ -461,10 +481,11 @@ function text(){
  const v=visible();let t=`שאלון · ${S.date||""}\n`;
  t+=`הבעל: ${fullName("hName","hLast")} · מ.ז. ${S.hTz||""}\nהאישה: ${fullName("wName","wLast")} · מ.ז. ${S.wTz||""}\n`;
  if(S.hPhone)t+=`פלפון הבעל: ${S.hPhone}\n`;if(S.wPhone)t+=`פלפון האישה: ${S.wPhone}\n`;
- if((S.email||"").trim())t+=`אימייל של הזוג: ${S.email.trim()}\n`;
+ if((S.email||"").trim())t+=`מייל: ${S.email.trim()}\n`;
  t+=`המשכיר: ${S.lNameUnk?"לא יודע":(S.lName||"—")} · מ.ז. ${S.lTzUnk?"לא יודע":(S.lTz||"—")}\n`;
  const f=[["מס׳ ילדים",S.kids],["חברת טיפול",S.company],["הגיש בקשה לסיוע בשכר דירה",S.used],["סיבה",["עבר לחקירה","סורב"].includes(S.used)?S.reason:""],["בעל עובד",S.husbandWorks],["אישה עובדת",S.wifeWorks],["דירה בבניה",S.building==="כן"?"כן — תאריך אכלוס "+(S.buildDate||"?"):S.building],["האישה בהריון",S.preg==="כן"?"כן — חודש "+(S.pregMonths||"?"):S.preg],["לידה ב-10 החודשים האחרונים",S.birth==="כן"?"כן — תאריך "+(S.birthDate||"?"):S.birth],["קצבה מביטוח לאומי / דמי אבטלה / קצבה אחרת",S.benefits==="כן"?"כן — "+[(S.benefitTypes||[]).join(", "),(S.benefitTypes||[]).includes("אחר")?S.benefitText:""].filter(Boolean).join(" · "):S.benefits]];
  f.forEach(([k,x])=>{if(x)t+=`${k}: ${x}\n`});
+ if(S.feeOk)t+=`תנאי העמלה: אושרו ב-${S.feeOk}\n`;
  t+="\nמסמכים:\n";v.forEach(d=>{const s=docs[d.id];const pv=(S.sentDocs||{})[d.id];t+=`${lab(d)}${d.t}: ${s.files.length?"מצורף ("+s.files.length+")"+(pv?" + נשלחו קודם "+pv:""):pv?"נשלח קודם ("+pv+")":"חסר"}${s.alt?" · אבטלה/קצבה אחרת":""}\n`});
  if(S.notes)t+=`\nהערות: ${S.notes}\n`;return t;
 }
@@ -487,7 +508,10 @@ function shrink(f){return new Promise(res=>{
   c.toBlob(b=>{URL.revokeObjectURL(u);res(b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):f)},"image/jpeg",.7)};
  im.onerror=()=>{URL.revokeObjectURL(u);res(f)};im.src=u})}
 const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
-$("#send").onclick=async()=>{
+$("#send").onclick=()=>$("#fee").showModal();
+$("#feeNo").onclick=()=>$("#fee").close();
+$("#feeOk").onclick=()=>{$("#fee").close();S.feeOk=new Date().toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});save();doSend()};
+const doSend=async()=>{
  const b=$("#send");b.disabled=true;b.textContent="מכין קבצים…";
  try{
   const who=[fullName("hName","hLast"),fullName("wName","wLast")].filter(Boolean).join(" ו");
