@@ -387,23 +387,22 @@ $("#send").onclick=async()=>{
  const b=$("#send");b.disabled=true;b.textContent="מכין קבצים…";
  try{
   const who=[fullName("hName","hLast"),fullName("wName","wLast")].filter(Boolean).join(" ו");
-  // סיכום מסודר כטבלה במייל
-  const row=(k,v,c)=>`<tr><td style="padding:6px 10px;border-bottom:1px solid #e5e5e5;color:#555;white-space:nowrap">${esc(k)}</td><td style="padding:6px 10px;border-bottom:1px solid #e5e5e5;${c?"color:"+c+";":""}font-weight:600">${esc(v)}</td></tr>`;
-  let html=`<h2 style="color:#0e6b6b;margin:0 0 4px">📋 שאלון חדש — ${esc(who)}</h2><div style="color:#777;margin-bottom:14px">${esc(S.date||"")}</div><table style="border-collapse:collapse;min-width:320px">`;
-  text().split("\n").forEach((l,i)=>{l=l.trim();if(!l||i===0)return;
-   if(l==="מסמכים:"){html+=`</table><h3 style="color:#0e6b6b;margin:18px 0 6px">מסמכים</h3><table style="border-collapse:collapse;min-width:320px">`;return}
-   const k=l.indexOf(": ");const key=k>-1?l.slice(0,k):l,val=k>-1?l.slice(k+2):"✓";
-   html+=row(key,val,/^חסר/.test(val)?"#c0392b":/^מצורף/.test(val)?"#2f9e6a":"")});
-  html+="</table>";
+  const family=S.hLast||S.wLast||who||"ללא שם";
+  // פרטים כשורות, מסמכים כרשימה עם סטטוס
+  const rows=[];
+  for(const l0 of text().split("\n").slice(1)){const l=l0.trim();if(!l)continue;if(l==="מסמכים:")break;
+   const k=l.indexOf(": ");rows.push(k>-1?[l.slice(0,k),l.slice(k+2)]:[l,"✓"])}
+  const docList=visible().map(d=>{const s=docs[d.id],pv=(S.sentDocs||{})[d.id];
+   return {t:lab(d)+d.t,s:s.files.length?"ok":pv?"prev":"miss",c:s.files.length,note:s.alt?"אין תלושים — מצורף אישור אבטלה/קצבה":""}});
   // קבצים — כל קובץ נקרא לפי המסמך שלו
   const files=[];let total=0,pending={};
   for(const d of visible()){const fs=docs[d.id].files;if(fs.length)pending[d.id]=fs.length;let j=0;
    for(const f0 of fs){const f=await shrink(f0);total+=f.size;j++;
     const ext=(f.name.match(/\.\w+$/)||[""])[0];
-    const nm=((lab(d)+d.t).replace(/[\\\/:*?"<>|]/g," ").trim()+" - "+(S.hLast||"")).trim()+(fs.length>1?" "+j:"")+ext;
+    const nm=((lab(d)+d.t).replace(/[\\\/:*?"<>|]/g," ").trim()+" - "+family).trim()+(fs.length>1?" "+j:"")+ext;
     files.push({f,nm})}}
   if(total>MAX_TOTAL_MB*1024*1024){b.disabled=false;b.textContent="שלח את הכול";toast("הקבצים גדולים מדי יחד ("+(total/1048576).toFixed(1)+"MB, מותר עד "+MAX_TOTAL_MB+"MB). נסו לשלוח קבצי PDF קטנים יותר או צילום במקום סריקה");return}
-  const payload={subject:"📋 שאלון חדש — "+who,html,files:await Promise.all(files.map(async x=>({name:x.nm,type:x.f.type||"application/octet-stream",data:await b64(x.f)})))};
+  const payload={family,date:S.date?new Date(S.date).toLocaleDateString("he-IL"):new Date().toLocaleDateString("he-IL"),rows,docs:docList,notes:S.notes||"",files:await Promise.all(files.map(async x=>({name:x.nm,type:x.f.type||"application/octet-stream",data:await b64(x.f)})))};
   b.textContent="שולח… (זה יכול לקחת דקה)";
   const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(payload)});
   const j=await r.json().catch(()=>null);
