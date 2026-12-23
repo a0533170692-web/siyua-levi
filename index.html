@@ -189,6 +189,17 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 .row3{grid-template-columns:1fr 1.1fr 1.05fr 1fr}
 @media(max-width:700px){.row3{grid-template-columns:1fr 1fr}.row3 .f:last-child{grid-column:auto}.row3 .f:nth-child(4) label{padding-top:1.55em}.row3 label span{display:block}.person input[type=tel]{letter-spacing:0;padding-inline:10px}}
 /* אישור תנאי התשלום */
+.fee{background:#f6fafa;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:4px 0 12px;color:var(--ink);font-size:16px;line-height:1.6}
+.fee-h{font-weight:700;color:var(--main);font-size:17px;margin-bottom:6px}
+.fee-lead{margin:0 0 12px}
+.fee-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.fee-c{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.fee-c span{display:block;font-size:14px;color:var(--mut)}
+.fee-c b{display:block;font-size:19px;color:var(--ink);margin-top:2px}
+.fee-l{margin:0;padding-inline-start:20px;color:var(--mut);font-size:15px}
+.fee-l li{margin:3px 0}
+@media(max-width:330px){.fee-grid{grid-template-columns:1fr}}
+.terms{align-items:center!important}
 .terms{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0 0 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:400;line-height:1.5;color:var(--mut);cursor:pointer}
 .terms b{color:var(--ink);font-weight:600}
 .terms input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--main);cursor:pointer}
@@ -265,7 +276,19 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 <section id="s2" class="hide">
 <h2>הכול מוכן לשליחה</h2><p class="sub">סקירה אחרונה, ושולחים.</p>
 <div class="sum" id="sum"></div>
-<label class="terms" id="terms"><input type="checkbox" id="agree" autocomplete="off" aria-describedby="termsMsg"><span><b>אני מסכים לתנאי התשלום:</b> אם הבקשה תאושר ויתחילו להתקבל כספי הסיוע, העמלה עבור הטיפול היא 3 חודשי סיוע לזוג ללא ילדים, או 2.5 חודשי סיוע לזוג עם ילד אחד ומעלה. אם מתקבל תשלום רטרואקטיבי של 3 חודשים, העמלה היא 3 חודשי סיוע. התשלום במזומן, בעת קבלת האישור.</span></label>
+<div class="fee">
+ <div class="fee-h">💡 לפני השליחה — כמה מילים על התשלום</div>
+ <p class="fee-lead">משלמים <b>רק אם הבקשה מאושרת</b> ומתחילים להגיע כספי הסיוע. אם אין אישור — אין תשלום.</p>
+ <div class="fee-grid">
+  <div class="fee-c"><span>זוג ללא ילדים</span><b>3 חודשי סיוע</b></div>
+  <div class="fee-c"><span>זוג עם ילד אחד ומעלה</span><b>2.5 חודשי סיוע</b></div>
+ </div>
+ <ul class="fee-l">
+  <li>אם מתקבל תשלום רטרואקטיבי של 3 חודשים — העמלה היא 3 חודשי סיוע.</li>
+  <li>התשלום במזומן, בעת קבלת האישור.</li>
+ </ul>
+</div>
+<label class="terms" id="terms"><input type="checkbox" id="agree" autocomplete="off" aria-describedby="termsMsg"><span><b>קראתי ואני מסכים לתנאים</b></span></label>
 <div class="msg" id="termsMsg" role="alert"></div>
 <div class="sendrow">
 <button class="btn p" id="send">שלח את הכול</button>
@@ -516,7 +539,7 @@ const doSend=async()=>{
     const nm=((lab(d)+d.t).replace(/[\\\/:*?"<>|]/g," ").trim()+" - "+family).trim()+(fs.length>1?" "+j:"")+ext;
     files.push({f,nm})}}
   if(total>MAX_TOTAL_MB*1024*1024){b.disabled=false;b.textContent="שלח את הכול";toast("הקבצים גדולים מדי יחד ("+(total/1048576).toFixed(1)+"MB, מותר עד "+MAX_TOTAL_MB+"MB). נסו לשלוח קבצי PDF קטנים יותר או צילום במקום סריקה");return}
-  const payload={family,date:S.date?new Date(S.date).toLocaleDateString("he-IL"):new Date().toLocaleDateString("he-IL"),rows,docs:docList,notes:S.notes||"",files:await Promise.all(files.map(async x=>({name:x.nm,type:x.f.type||"application/octet-stream",data:await b64(x.f)})))};
+  const payload={family,date:S.date?new Date(S.date).toLocaleDateString("he-IL"):new Date().toLocaleDateString("he-IL"),rows,docs:docList,notes:S.notes||"",email:(S.email||"").trim(),phone:(S.hPhone||S.wPhone||"").trim(),files:await Promise.all(files.map(async x=>({name:x.nm,type:x.f.type||"application/octet-stream",data:await b64(x.f)})))};
   b.textContent="שולח… (זה יכול לקחת דקה)";
   const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(payload)});
   const j=await r.json().catch(()=>null);
