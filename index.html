@@ -314,6 +314,9 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 // השליחה עוברת דרך Google Apps Script (חינם) — המייל עצמו מוגדר בקוד שבגוגל
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWApSlHxf_Eq23UnDjzb8TPB0w345FzAX4X0qaHWfy720YKC1rP9fIlNEVyvr_7NU6dg/exec";
 const SEND_EMAIL = "a0533170692@gmail.com";   // לשליחה החלופית במייל בלבד
+// קוד המקור מהקישור (?k=...) — קובע בסקריפט לאיזה מייל השאלון מגיע
+let SRC=new URLSearchParams(location.search).get("k")||"";
+try{if(SRC)localStorage.setItem("siyua_src",SRC);else SRC=localStorage.getItem("siyua_src")||""}catch(e){}
 const SEND_WHATSAPP = "";   // מספר בפורמט בינלאומי, למשל 9725XXXXXXXX
 // קישורי הורדה לטפסים הריקים של אלונים (מספר מסמך: כתובת קובץ). ריק = כפתור ההורדה לא יוצג
 const DOC_LINKS = {3:"", 4:"", 5:""};
@@ -539,7 +542,7 @@ const doSend=async()=>{
     const nm=((lab(d)+d.t).replace(/[\\\/:*?"<>|]/g," ").trim()+" - "+family).trim()+(fs.length>1?" "+j:"")+ext;
     files.push({f,nm})}}
   if(total>MAX_TOTAL_MB*1024*1024){b.disabled=false;b.textContent="שלח את הכול";toast("הקבצים גדולים מדי יחד ("+(total/1048576).toFixed(1)+"MB, מותר עד "+MAX_TOTAL_MB+"MB). נסו לשלוח קבצי PDF קטנים יותר או צילום במקום סריקה");return}
-  const payload={family,date:S.date?new Date(S.date).toLocaleDateString("he-IL"):new Date().toLocaleDateString("he-IL"),rows,docs:docList,notes:S.notes||"",email:(S.email||"").trim(),phone:(S.hPhone||S.wPhone||"").trim(),files:await Promise.all(files.map(async x=>({name:x.nm,type:x.f.type||"application/octet-stream",data:await b64(x.f)})))};
+  const payload={src:SRC,family,date:S.date?new Date(S.date).toLocaleDateString("he-IL"):new Date().toLocaleDateString("he-IL"),rows,docs:docList,notes:S.notes||"",email:(S.email||"").trim(),phone:(S.hPhone||S.wPhone||"").trim(),files:await Promise.all(files.map(async x=>({name:x.nm,type:x.f.type||"application/octet-stream",data:await b64(x.f)})))};
   b.textContent="שולח… (זה יכול לקחת דקה)";
   const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(payload)});
   const j=await r.json().catch(()=>null);
