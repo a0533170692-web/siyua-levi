@@ -262,7 +262,7 @@ main{flex:1 0 auto;min-height:0!important;padding-top:14px!important;padding-bot
 .top .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 20px;width:100%}
 .top .bsd{flex:1 0 100%;line-height:1.2}
 .top h1{font-size:32px;margin:0;flex:1 1 auto}.top h1::after{display:none}
-.lead{display:none}.time{margin:0;font-size:16px}
+.lead{flex:1 0 100%;order:3;max-width:none;margin:4px 0 0;font-size:16.5px;line-height:1.4}.time{margin:0;font-size:16px}
 .card{padding:0 30px 8px}
 .steps{padding-top:2px}.bar{margin:12px 0 18px}
 #hello{margin:0 0 12px;font-size:16px;padding:8px 14px}
@@ -285,7 +285,7 @@ h2{font-size:30px}.sub{margin-bottom:6px}
 .measure .q:not(.sub2) .qt::before{content:"✓";font-weight:700;margin-inline-end:8px}
 @media(min-width:900px){.sum{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.sum>div:last-child{border-bottom:1px solid var(--line)}}
 @media(min-width:701px) and (max-height:800px){
-.top{padding:8px 24px 9px!important}.top h1{font-size:27px}
+.top{padding:8px 24px 9px!important}.top h1{font-size:27px}.lead{font-size:15px;line-height:1.3;margin-top:1px}
 main{padding-top:10px!important;padding-bottom:80px!important}.nav{padding-block:8px}.btn{min-height:50px}
 .stp::before{width:28px;height:28px;font-size:15px}.stp{font-size:16px}.bar{margin:8px 0 12px}
 h2{font-size:26px}.sub{font-size:16px;margin-bottom:0}.pt{font-size:22px;padding-bottom:2px}
@@ -294,7 +294,7 @@ h2{font-size:26px}.sub{font-size:16px;margin-bottom:0}.pt{font-size:22px;padding
 .doc{padding:10px 16px}.sum>div{padding:4px 0;font-size:16px}
 .fee{padding:12px 18px;font-size:15px}.fee-lead{margin-bottom:8px}.fee-c{padding:6px 12px}}
 @media(max-width:700px){
-.top{padding:8px 16px 9px!important}.top h1{font-size:23px}.top .bsd{font-size:11px}.time{display:none}
+.top{padding:8px 16px 9px!important}.top h1{font-size:23px}.top .bsd{font-size:11px}.lead{font-size:14.5px;line-height:1.35;margin-top:2px}.time{order:4;font-size:13.5px;margin-top:2px}html:not(.first) .lead,html:not(.first) .time{display:none}
 main{padding:8px 6px 82px!important}.card{padding:0 10px 4px}.nav{padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px))}
 .btn{min-height:52px}.btn.p,.nav .btn.p{font-size:19px;padding-inline:12px}
 .stp{font-size:14.5px}.stp::before{width:25px;height:25px;font-size:14px}.bar{margin:7px 0 10px}
@@ -309,7 +309,7 @@ h2{font-size:25px}.sub{font-size:15.5px;line-height:1.4;margin-bottom:0}#hello{f
 .fee{padding:10px 14px;font-size:15px;line-height:1.45;margin:4px 0 8px}.fee-h{font-size:19px;margin-bottom:2px}.fee-lead{margin-bottom:7px}.fee-grid{margin-bottom:6px;gap:8px}.fee-c{padding:5px 6px}.fee-c span{font-size:13px}.fee-c b{font-size:17px;margin:0}.fee-l{font-size:14px}.fee-l li{margin:1px 0}
 .terms{padding:8px 12px;margin-bottom:8px}.sendrow{margin-top:4px}}
 @media(max-width:700px){.q.sub2 .yn.wrap.mini{flex-wrap:nowrap;width:100%;gap:4px}.yn.wrap.mini button{flex:1 1 0;width:0}}
-@media(max-height:600px){.sub{display:none}.fee{padding-block:7px}.terms{margin-bottom:4px}.card{padding-bottom:0}.top .bsd{line-height:1}}
+@media(max-height:600px){html:not(.first) .lead{display:none}.sub{display:none}.fee{padding-block:7px}.terms{margin-bottom:4px}.card{padding-bottom:0}.top .bsd{line-height:1}}
 @media(max-width:700px) and (max-height:600px){.person input,.withunk .small{height:42px}.top{padding-block:5px!important}h2{font-size:22px}.person,.person:last-child{padding:5px 0 7px}.q,.q:last-child{padding:7px 0}.stp::before{width:22px;height:22px}}
 </style>
 </head>
@@ -589,7 +589,7 @@ function units(n){
  return u}
 function paint(a,b){
  if(a===undefined)[a,b]=pages[pg];
- const s=$("#s"+step);
+ const s=$("#s"+step);document.documentElement.classList.toggle("first",step===0&&a===0);
  units(step).forEach((g,i)=>g.forEach(e=>e.classList.toggle("off",i<a||i>=b)));
  s.querySelectorAll(":scope>h2,:scope>h2+.sub").forEach(e=>e.classList.toggle("off",a>0));
  $("#hello").classList.toggle("off",step>0||a>0);
