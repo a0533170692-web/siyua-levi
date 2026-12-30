@@ -500,6 +500,81 @@ function text(){
  if(S.notes)t+=`\nהערות: ${S.notes}\n`;return t;
 }
 
+// ===== דף סיכום להדפסה (PDF, A4) =====
+// סעיפים שנמצאים בדף הנייר ולא בשאלון נשארים עם קו ריק, למילוי ביד
+const SHEET=[["",[1,2,"3a","3b",4,5,6,8,[9,"כולל"],10,"prev"]],["אחרי לידה:",[11]],["הריון:",[16,[17,"הצהרת הריון"]]],["תיקי ועדה:",[[14,"אישור מעסיק"],[15,"מכתב בקשה"]]],["בעלי דירה בבניה:",["12a","12b",13]]];
+const dmy=s=>/^\d{4}-\d\d-\d\d$/.test(s||"")?s.split("-").reverse().map((x,i)=>i<2?+x:x).join("."):(s||"");
+async function summaryPdf(){
+ try{await Promise.all([400,700].map(w=>document.fonts.load(w+" 30px Assistant","אבג123")))}catch(e){}
+ const M=200/25.4,W=1654,H=2339,R=196*M,L=14*M,pages=[];let c,y;
+ const page=()=>{const cv=document.createElement("canvas");cv.width=W;cv.height=H;c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,W,H);c.direction="rtl";c.textBaseline="alphabetic";pages.push(cv);y=15*M};
+ const font=(mm,b)=>{c.font=(b?700:400)+" "+(mm*M)+'px Assistant,"Segoe UI",Arial,sans-serif'};
+ const put=(t,x,mm,b,max,al)=>{font(mm,b);c.fillStyle="#111";c.textAlign=al||"right";if(max)c.fillText(t,x,y,max);else c.fillText(t,x,y);return c.measureText(t).width};
+ const line=(x1,x2,w)=>{c.strokeStyle="#444";c.lineWidth=w||1.6;c.beginPath();c.moveTo(x1,y+1.1*M);c.lineTo(x2,y+1.1*M);c.stroke()};
+ const wrap=(t,w,mm)=>{font(mm);const out=[];String(t).split("\n").forEach(p=>{let l="";p.split(/\s+/).forEach(x=>{
+   while(c.measureText(x).width>w){let n=x.length;while(n>1&&c.measureText(x.slice(0,n)).width>w)n--;if(l){out.push(l);l=""}out.push(x.slice(0,n));x=x.slice(n)}
+   const q=l?l+" "+x:x;if(l&&c.measureText(q).width>w){out.push(l);l=x}else l=q});out.push(l)});return out};
+ // שורה של כמה שדות: [כותרת, ערך, רוחב יחסי]
+ const row=(fs,h)=>{const g=4*M,tot=fs.reduce((a,f)=>a+f[2],0),av=R-L-g*(fs.length-1);let x=R;
+  fs.forEach(([k,v,w])=>{const fw=av*w/tot,kw=put(k+":",x,3.9)+1.2*M;line(x-kw,x-fw);if(v)put(String(v),x-kw-.8*M,4.2,true,fw-kw-1.2*M);x-=fw+g});y+=(h||8)*M};
+ // שדה ארוך: ממשיך לכמה שורות שצריך, וגם לעמוד נוסף
+ const long=(k,v,min)=>{const kw=(font(3.9),c.measureText(k+":").width)+2*M,ls=v?wrap(v,R-L-kw,4.2):[];
+  for(let i=0;i<Math.max(ls.length,min||1);i++){if(y>H-12*M)page();if(!i)put(k+":",R,3.9);if(ls[i])put(ls[i],R-kw,4.2);line(R-kw+.8*M,L);y+=8*M}};
+ page();
+ put("בס״ד",R,3.2);{const d=dmy(S.date);put("תאריך: "+d,L,4,true,0,"left")}
+ put("סיכום פרטים ומסמכים",W/2,6,true,0,"center");y+=10*M;
+ row([["הבעל",fullName("hName","hLast"),5],["מ.ז.",S.hTz,3],["פלפון",S.hPhone,3.2]]);
+ row([["האישה",fullName("wName","wLast"),5],["מ.ז.",S.wTz,3],["פלפון",S.wPhone,3.2]]);
+ row([["המשכיר",S.lNameUnk?"לא יודע":S.lName,5],["מ.ז. משכיר",S.lTzUnk?"לא יודע":S.lTz,4]]);
+ row([["מייל",(S.email||"").trim(),6],["חברת טיפול",S.company,3.4],["נציג","",3]],9.5);
+ row([["מס׳ ילדים",S.kids,2],["בעל עובד",S.husbandWorks,2],["אישה עובדת",S.wifeWorks,2.2],["הגיש פעם",S.used,3]]);
+ row([["לידה ב-10 חודשים אחרונים",S.birth==="כן"?"כן "+dmy(S.birthDate):S.birth,5.2],["הריון",S.preg==="כן"?"כן"+(S.pregMonths?", חודש "+S.pregMonths:""):S.preg,2.8],["צריכה א.ה.","",2.4]]);
+ row([["דירה בבניה",S.building,3],["תאריך אכלוס",S.building==="כן"?dmy(S.buildDate):"",4]]);
+ const bt=S.benefits==="כן"?S.benefitTypes||[]:[];
+ long("קצבה / אבטלה",S.benefits==="כן"?"כן"+(bt.length?" - ":"")+[...bt.filter(x=>x!=="אחר"),bt.includes("אחר")?(S.benefitText||"").trim()||"אחר":""].filter(Boolean).join(", "):S.benefits);
+ if(["עבר לחקירה","סורב"].includes(S.used))long("סיבה ("+S.used+")",S.reason);
+ y+=3*M;if(y>122*M)page();
+ put("מסמכים נדרשים:",W/2,5.4,true,0,"center");y+=8*M;
+ const top=y,p0=pages.length,X=74*M,vis=new Set(visible().map(d=>d.id)),miss=[];
+ const stat=d=>{const s=docs[d.id]||{files:[]},pv=(S.sentDocs||{})[d.id];
+  if(!vis.has(d.id))return ["לא נדרש",false];
+  if(s.files.length)return ["✓ מצורף ("+s.files.length+")"+(pv?" + "+pv+" נשלחו קודם":""),true];
+  if(pv)return ["✓ נשלח קודם ("+pv+")",true];
+  if(s.alt)return ["אין תלושים - אבטלה / קצבה",true];
+  miss.push(d);return ["חסר",true]};
+ SHEET.forEach(([h,items])=>{if(h){y-=.6*M;const w=put(h,R,3.6,true);line(R,R-w,1.2);y+=6.6*M}
+  items.forEach(i=>{const own=Array.isArray(i),d=own?null:DOCS.find(z=>z.id===i);if(!own&&!d)return;
+   const kw=put(own?i[0]+") "+i[1]:lab(d)+d.t,R,4)+1.5*M;line(R-kw,X);
+   if(d){const [t,b]=stat(d);put(t,R-kw-1*M,4,b,R-kw-X-2*M)}y+=7.1*M})});
+ // הטור השמאלי: מה חסר, אבטלה, קצבה, תשלום
+ const end=y,X2=66*M;y=top;
+ {const w=put("חסר:",X2,4.4,true);line(X2,X2-w,1.2);y+=7*M}
+ const n=Math.max(5,miss.length),st=Math.min(7,84/n);
+ for(let i=0;i<n;i++){const d=miss[i];if(d)put(lab(d)+d.t,X2,Math.min(3.7,st*.62),false,X2-L);line(X2,L,1.2);y+=st*M}
+ y+=3*M;
+ const side=(k,v)=>{const kw=put(k+":",X2,4)+1.2*M;line(X2-kw,L);if(v)put(v,X2-kw-.8*M,4,true,X2-kw-L-1*M);y+=8*M};
+ const o=bt.filter(x=>x!=="אבטלה");
+ side("אבטלה",bt.includes("אבטלה")?"כן":"");side("קצבה אחרת",o.length?"כן":"");
+ y+=2*M;side("תשלום","");
+ if(S.feeOk){y-=1*M;put("תנאי התשלום אושרו",X2,3.4);y+=5*M;put(S.feeOk,X2,3.4)}
+ y=end+3*M;
+ long("הערות",(S.notes||"").trim(),Math.max(1,Math.min(3,Math.floor((H-10*M-y)/(8*M)))));
+ return toPdf(pages)}
+// עוטף את העמודים בקובץ PDF
+function toPdf(cvs){
+ const enc=new TextEncoder(),parts=[],off=[];let len=0;
+ const add=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length},obj=(i,f)=>{off[i]=len;add(i+" 0 obj\n");f();add("\nendobj\n")};
+ add("%PDF-1.4\n");
+ obj(1,()=>add("<</Type/Catalog/Pages 2 0 R>>"));
+ obj(2,()=>add(`<</Type/Pages/Count ${cvs.length}/Kids[${cvs.map((_,i)=>3+i*3+" 0 R").join(" ")}]>>`));
+ cvs.forEach((cv,i)=>{const a=3+i*3,bin=atob(cv.toDataURL("image/jpeg",.9).split(",")[1]),img=Uint8Array.from(bin,ch=>ch.charCodeAt(0)),s="q 595.28 0 0 841.89 0 0 cm /I Do Q";
+  obj(a,()=>add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>`));
+  obj(a+1,()=>add(`<</Length ${s.length}>>stream\n${s}\nendstream`));
+  obj(a+2,()=>{add(`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>stream\n`);add(img);add("\nendstream")})});
+ const x=len,n=3+cvs.length*3;
+ add(`xref\n0 ${n}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+ return new Blob(parts,{type:"application/pdf"})}
+
 // ===== שליחה =====
 function finish(){
  $("#done").classList.remove("hide");$("#terms").classList.add("hide");$("#send").classList.add("hide");$("#fallback").classList.add("hide");
@@ -537,6 +612,8 @@ const doSend=async()=>{
    return {t:lab(d)+d.t,s:s.files.length?"ok":pv?"prev":"miss",c:s.files.length,note:s.alt?"אין תלושים — מצורף אישור אבטלה/קצבה":""}});
   // קבצים — כל קובץ נקרא לפי המסמך שלו
   const files=[];let total=0,pending={};
+  // דף הסיכום להדפסה מצורף ראשון; תקלה בו לא עוצרת את השליחה
+  try{const f=await summaryPdf();total+=f.size;files.push({f,nm:("סיכום - "+family).replace(/[\\\/:*?"<>|]/g," ").trim()+".pdf"})}catch(e){console.error(e)}
   for(const d of visible()){const fs=docs[d.id].files;if(fs.length)pending[d.id]=fs.length;let j=0;
    for(const f0 of fs){const f=await shrink(f0);total+=f.size;j++;
     const ext=(f.name.match(/\.\w+$/)||[""])[0];
@@ -554,7 +631,8 @@ const doSend=async()=>{
 $("#wa").onclick=()=>{if(!agreed())return;window.open("https://wa.me/"+SEND_WHATSAPP+"?text="+encodeURIComponent(text()),"_blank");setTimeout(finish,600)};
 $("#mail").onclick=()=>{if(!agreed())return;location.href="mailto:"+SEND_EMAIL+"?subject="+encodeURIComponent("שאלון — "+fullName("hLast","hName"))+"&body="+encodeURIComponent(text());setTimeout(finish,600)};
 $("#again").onclick=()=>{$("#done").classList.add("hide");$("#terms").classList.remove("hide");$("#agree").checked=false;delete S.feeOk;save();$("#send").classList.remove("hide");$("#send").disabled=false;$("#send").textContent="שלח את הכול";$(".nav").classList.remove("hide");show(0)};
-$("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text()],{type:"text/plain;charset=utf-8"}));a.download="שאלון.txt";a.click()};
+$("#dl").onclick=async()=>{let f,n="סיכום.pdf";try{f=await summaryPdf()}catch(e){f=new Blob([text()],{type:"text/plain;charset=utf-8"});n="סיכום.txt"}
+ const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=n;a.click()};
 
 function toast(m){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","alert");t.style.cssText="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#17262c;color:#fff;padding:12px 20px;border-radius:6px;z-index:100;max-width:90vw;text-align:center";document.body.appendChild(t)}
  t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",3200)}
