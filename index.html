@@ -319,14 +319,15 @@ let SRC=new URLSearchParams(location.search).get("k")||"";
 try{if(SRC)localStorage.setItem("siyua_src",SRC);else SRC=localStorage.getItem("siyua_src")||""}catch(e){}
 const SEND_WHATSAPP = "";   // מספר בפורמט בינלאומי, למשל 9725XXXXXXXX
 // קישורי הורדה לטפסים הריקים של אלונים (מספר מסמך: כתובת קובץ). ריק = כפתור ההורדה לא יוצג
-const DOC_LINKS = {3:"", 4:"", 5:""};
+const DOC_LINKS = {"3a":"תצהיר_על_אישור_הכנסה.pdf", "3b":"תצהיר_על_אישור_הכנסה.pdf", 4:"חידוש_זכאות_מקוצר.pdf", 5:"התחייבות.pdf"};
 const MAX_TOTAL_MB = 18;    // גודל כולל מרבי לשליחה אחת (מגבלת Gmail: 25MB כולל קידוד)
 /* =================== */
 
 const DOCS=[
  {id:1,t:"ת.ז. של הבעל והאישה כולל ספח",hint:"ספחים מעודכנים, שכתוב בהם שאתם נשואים ומספר הילדים"},
  {id:2,t:"צילום צ׳ק או אישור ניהול חשבון"},
- {id:3,t:"הצהרת הכנסה",dl:true,when:s=>s.company==="אלונים"},
+ {id:"3a",n:3,t:"הצהרת הכנסה - הבעל",dl:true,when:s=>s.company==="אלונים"},
+ {id:"3b",n:3,t:"הצהרת הכנסה - האישה",dl:true,when:s=>s.company==="אלונים"},
  {id:4,t:"חידוש",dl:true,when:s=>s.company==="אלונים"},
  {id:5,t:"התחייבות",dl:true,when:s=>s.company==="אלונים"},
  {id:6,t:"חוזה שכירות"},
@@ -428,7 +429,7 @@ function renderDocs(){
   const el=document.createElement("div");el.className="doc"+(st.files.length||prev?" ok":st.missing?" miss":"");
   el.innerHTML=`<div class="dh"><div class="num">${st.files.length||prev?"✓":(num(d)||"•")}</div><div class="dt">${d.t}${prev?`<div style="font-size:13px;color:var(--ok);font-weight:400">נשלחו כבר ${prev} קבצים — אפשר להוסיף עוד</div>`:""}</div></div>
   ${d.hint?`<div class="hint" style="margin-top:8px">${d.hint}</div>`:""}${d.dl?`<div class="hint" style="margin-top:8px">מורידים את הטופס, ממלאים ומעלים כאן.</div>`:""}
-  <div class="acts">${d.dl&&DOC_LINKS[d.id]?`<a class="small" style="text-decoration:none;display:inline-flex;align-items:center" href="${DOC_LINKS[d.id]}" download target="_blank" rel="noopener">⬇ הורדת הטופס</a>`:""}<div class="drop" tabindex="0" role="button">＋ העלאת קובץ או צילום</div>
+  <div class="acts">${d.dl&&DOC_LINKS[d.id]?`<a class="small" style="text-decoration:none;display:inline-flex;align-items:center" href="${encodeURI(DOC_LINKS[d.id])}" download="${d.t}.pdf">⬇ הורדת הטופס</a>`:""}<div class="drop" tabindex="0" role="button">＋ העלאת קובץ או צילום</div>
   ${prev?"":`<button type="button" class="small ${st.missing&&!st.files.length?"on":""}">חסר</button>`}</div>
   <input type="file" class="hide" multiple accept="image/*,application/pdf" ${/Android|iPhone|iPad/i.test(navigator.userAgent)?"":""}>
   <div class="files"></div>`;
