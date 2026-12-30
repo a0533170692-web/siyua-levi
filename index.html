@@ -210,7 +210,7 @@ input[type=email]{font:inherit;font-size:19px;padding:9px 13px;border:2px solid 
 /* ===== עיצוב יוקרה: צילומים בצדדים, פחם, שנהב ושמפניה ===== */
 :root{--ink:#1c1b19;--mut:#5f594e;--bg:#fbf9f5;--card:#fbf9f5;--line:#e3dccf;--line2:#958b79;--main:#1e2327;--main2:#111417;--tint:#f4f0e8;--gold:#b7955b;--ok:#2f6b4f;--r:3px;--display:"Frank Ruhl Libre","David Libre",David,serif}
 body{background:var(--bg)}
-.top{position:relative;border:0;color:#fff;padding:30px 24px 34px;background:linear-gradient(rgba(12,14,16,.5),rgba(12,14,16,.84)),var(--phC,none) 80% 42%/cover,#14181b}
+.top{position:relative;border:0;color:#fff;padding:30px 24px 34px;background:linear-gradient(rgba(12,14,16,.5),rgba(12,14,16,.84)),var(--phC,none) 40% 45%/cover,#14181b}
 .top .bsd{opacity:.75}
 .top h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1.12;margin:16px 0 0}
 .top h1::after{content:"";display:block;width:56px;height:1px;background:#d6b985;margin:20px 0 18px}
@@ -249,11 +249,9 @@ input:disabled{background:#ece7dc}
 @media(min-width:1200px){
 .top,main,.nav{width:min(960px,calc(100% - 460px));margin-inline:auto}
 .top{background:#14181b;padding:44px 40px 46px}
-main{padding:22px 10px 130px;min-height:60vh}
+main{padding:22px 10px 130px;min-height:100vh;background:var(--bg)}
 .nav{inset-inline:0;padding-inline:40px}
-.ph{display:block;position:fixed;top:0;bottom:0;width:calc((100% - min(960px,100% - 460px))/2);background:#14181b center/cover no-repeat}
-.ph.a{right:0;background-image:var(--phA);background-position:88% 50%}
-.ph.b{left:0;background-image:var(--phB);background-position:50% 50%}}
+.ph{display:block;position:fixed;inset:0;z-index:-1;background:#a9c3d6 var(--phA) 50% 55%/cover no-repeat}}
 .nopay .fee,.nopay #terms,.nopay #termsMsg{display:none!important}
 @media print{.ph{display:none!important}}
 </style>
@@ -352,9 +350,9 @@ main{padding:22px 10px 130px;min-height:60vh}
 <div id="done" class="hide big"><div class="ico">✓</div><h2>תודה, קיבלנו!</h2><p class="sub">הכול נשלח. ניצור קשר אם יידרש עוד משהו.</p><p class="sub">נזכרתם במשהו או השגתם מסמך שחסר? חוזרים לעמוד הזה, מעדכנים ושולחים שוב.</p><button class="btn g" id="again" type="button">עדכון פרטים או הוספת מסמכים</button></div>
 </section>
 </div></div></main>
-<div class="ph a" aria-hidden="true"></div><div class="ph b" aria-hidden="true"></div>
-<!-- צילומים ברישיון חופשי: Grgur Vuckov (Unsplash) · Max Vakhtbovych (Pexels) -->
-<style>:root{--phA:url("https://images.unsplash.com/photo-1599777560450-e462cffc5368?fm=jpg&q=80&fit=max&w=1400");--phB:url("https://images.pexels.com/photos/6758779/pexels-photo-6758779.jpeg?auto=compress&cs=tinysrgb&w=2400");--phC:url("https://images.unsplash.com/photo-1599777560450-e462cffc5368?fm=jpg&q=80&fit=max&w=1000")}</style>
+<div class="ph" aria-hidden="true"></div>
+<!-- צילומים ברישיון חופשי: Avi Werde (Unsplash) -->
+<style>:root{--phA:url("https://images.unsplash.com/photo-1613490493576-7fde63acd811?fm=jpg&q=80&fit=max&w=2400");--phC:url("https://images.unsplash.com/photo-1613490493576-7fde63acd811?fm=jpg&q=80&fit=max&w=1200")}</style>
 
 <div class="nav"><div class="wrap">
 <button class="btn g hide" id="back">חזרה</button>
