@@ -269,9 +269,9 @@ main{flex:1 0 auto;min-height:0!important;padding-top:14px!important;padding-bot
 h2{font-size:30px}.sub{margin-bottom:6px}
 .sec,#s0>.sec{margin:0 0 4px;font-size:27px}
 #docs .sec{margin:4px 0 8px;font-size:23px}
-.person,.person:last-child{padding:14px 0 18px}
-.q,.q:last-child{padding:14px 0}.q.sub2{padding:12px 18px}
-.doc{padding:14px 18px;margin-bottom:10px}
+.person,.person:last-child{padding:calc(14px + var(--x,0px)) 0 calc(18px + var(--x,0px))}
+.q,.q:last-child{padding:calc(14px + var(--x,0px)) 0 calc(14px + var(--x,0px))}.q.sub2{padding:12px 18px}
+.doc{padding:calc(14px + var(--x,0px)) 18px;margin-bottom:10px}
 .files{flex-direction:row;flex-wrap:wrap;max-height:100px;overflow:auto}
 .file{flex:0 1 260px;min-width:0;padding:3px 8px}
 .sum{margin:8px 0}.sum>div{padding:7px 0;font-size:17px}
@@ -289,9 +289,9 @@ h2{font-size:30px}.sub{margin-bottom:6px}
 main{padding-top:10px!important;padding-bottom:80px!important}.nav{padding-block:8px}.btn{min-height:50px}
 .stp::before{width:28px;height:28px;font-size:15px}.stp{font-size:16px}.bar{margin:8px 0 12px}
 h2{font-size:26px}.sub{font-size:16px;margin-bottom:0}.pt{font-size:22px;padding-bottom:2px}
-.person,.person:last-child{padding:9px 0 12px}.person input,.withunk .small{height:44px}
-.q,.q:last-child{padding:9px 0}.yn button{min-height:42px;padding-block:5px}.stepper button,.stepper input{height:42px}
-.doc{padding:10px 16px}.sum>div{padding:4px 0;font-size:16px}
+.person,.person:last-child{padding:calc(9px + var(--x,0px)) 0 calc(12px + var(--x,0px))}.person input,.withunk .small{height:44px}
+.q,.q:last-child{padding:calc(9px + var(--x,0px)) 0 calc(9px + var(--x,0px))}.yn button{min-height:42px;padding-block:5px}.stepper button,.stepper input{height:42px}
+.doc{padding:calc(10px + var(--x,0px)) 16px}.sum>div{padding:4px 0;font-size:16px}
 .fee{padding:12px 18px;font-size:15px}.fee-lead{margin-bottom:8px}.fee-c{padding:6px 12px}}
 @media(max-width:700px){
 .top{padding:8px 16px 9px!important}.top h1{font-size:23px}.top .bsd{font-size:11px}.lead{font-size:14.5px;line-height:1.35;margin-top:2px}.time{order:4;font-size:13.5px;margin-top:2px}html:not(.first) .lead,html:not(.first) .time{display:none}
@@ -300,17 +300,32 @@ main{padding:8px 6px 82px!important}.card{padding:0 10px 4px}.nav{padding:8px 14
 .stp{font-size:14.5px}.stp::before{width:25px;height:25px;font-size:14px}.bar{margin:7px 0 10px}
 h2{font-size:25px}.sub{font-size:15.5px;line-height:1.4;margin-bottom:0}#hello{font-size:14.5px;line-height:1.4;padding:6px 10px;margin-bottom:8px}
 .pt{font-size:21px;padding-bottom:0}.sec,#s0>.sec{font-size:23px;margin:0}
-.person,.person:last-child{padding:8px 0 12px}.person input,.withunk .small{height:46px}.row3,.row2{gap:6px 10px}
-.q,.q:last-child{padding:10px 0;gap:7px 12px}.qt{font-size:17.5px;line-height:1.35}.qt:not([style]){flex-basis:190px}.yn button{min-height:44px;font-size:17px}
+.person,.person:last-child{padding:calc(8px + var(--x,0px)) 0 calc(12px + var(--x,0px))}.person input,.withunk .small{height:46px}.row3,.row2{gap:6px 10px}
+.q,.q:last-child{padding:calc(10px + var(--x,0px)) 0 calc(10px + var(--x,0px));gap:7px 12px}.qt{font-size:17.5px;line-height:1.35}.qt:not([style]){flex-basis:190px}.yn button{min-height:44px;font-size:17px}
 .q.sub2{padding:9px 12px;gap:6px}.yn.mini{gap:5px}.yn.mini button{width:40px;height:40px;min-height:0}
-.doc{padding:10px 12px;margin-bottom:8px}.dt{font-size:17px;line-height:1.35}.num{width:29px;height:29px;font-size:15px}
+.doc{padding:calc(10px + var(--x,0px)) 12px;margin-bottom:8px}.dt{font-size:17px;line-height:1.35}.num{width:29px;height:29px;font-size:15px}
 .hint{font-size:15px;line-height:1.35;margin-top:4px!important}.acts{margin-top:7px;flex-wrap:nowrap;gap:6px}.drop{font-size:16px;line-height:1.25;padding:9px 6px;min-width:0;display:grid;place-items:center}.acts .small{line-height:1.25;padding:8px 9px;min-width:56px}.small{min-width:64px;font-size:16px;padding:8px 12px}.alt{font-size:15px;margin-top:7px;line-height:1.3}
 .sum{padding:2px 12px;margin:4px 0}.sum>div{padding:5px 0;font-size:15.5px;line-height:1.35}.tag{font-size:14px;padding:1px 8px}
 .fee{padding:10px 14px;font-size:15px;line-height:1.45;margin:4px 0 8px}.fee-h{font-size:19px;margin-bottom:2px}.fee-lead{margin-bottom:7px}.fee-grid{margin-bottom:6px;gap:8px}.fee-c{padding:5px 6px}.fee-c span{font-size:13px}.fee-c b{font-size:17px;margin:0}.fee-l{font-size:14px}.fee-l li{margin:1px 0}
 .terms{padding:8px 12px;margin-bottom:8px}.sendrow{margin-top:4px}}
 @media(max-width:700px){.q.sub2 .yn.wrap.mini{flex-wrap:nowrap;width:100%;gap:4px}.yn.wrap.mini button{flex:1 1 0;width:0}}
 @media(max-height:600px){html:not(.first) .lead{display:none}.sub{display:none}.fee{padding-block:7px}.terms{margin-bottom:4px}.card{padding-bottom:0}.top .bsd{line-height:1}}
-@media(max-width:700px) and (max-height:600px){.person input,.withunk .small{height:42px}.top{padding-block:5px!important}h2{font-size:22px}.person,.person:last-child{padding:5px 0 7px}.q,.q:last-child{padding:7px 0}.stp::before{width:22px;height:22px}}
+@media(max-width:700px) and (max-height:600px){.person input,.withunk .small{height:42px}.top{padding-block:5px!important}h2{font-size:22px}.person,.person:last-child{padding:calc(5px + var(--x,0px)) 0 calc(7px + var(--x,0px))}.q,.q:last-child{padding:calc(7px + var(--x,0px)) 0 calc(7px + var(--x,0px))}.stp::before{width:22px;height:22px}}
+/* ===== עימוד: כותרת, תוכן וכפתורים על אותם קווים ===== */
+.top,main,.nav{--g:24px;padding-inline:var(--g)!important}
+.wrap{width:100%}.card{padding-inline:0!important}
+.top .wrap{position:relative;display:block;text-align:center}
+.top .bsd{position:absolute;top:2px;inset-inline-start:0}
+.lead{margin-inline:auto}.time{display:block;margin-top:3px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.stp{justify-content:center}
+.person.mailrow .f{max-width:none}
+#s0>.sec{margin-top:calc(8px + var(--x,0px))!important}
+.endu{border-bottom-color:transparent!important}
+@media(max-height:600px){html:not(.first) .time{display:none}#s0>.sec{margin-top:0!important}}
+@media(min-width:701px){.row3{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:701px) and (max-width:1420px){.person label{font-size:14.5px;letter-spacing:-.01em}}
+@media(min-width:1200px){.top,main,.nav{--g:48px}}
+@media(max-width:700px){.top,main,.nav{--g:16px}.top .bsd{top:0}}
 </style>
 </head>
 <body>
@@ -590,19 +605,26 @@ function units(n){
 function paint(a,b){
  if(a===undefined)[a,b]=pages[pg];
  const s=$("#s"+step);document.documentElement.classList.toggle("first",step===0&&a===0);
- units(step).forEach((g,i)=>g.forEach(e=>e.classList.toggle("off",i<a||i>=b)));
+ units(step).forEach((g,i)=>g.forEach(e=>{e.classList.toggle("off",i<a||i>=b);e.classList.toggle("endu",step===0&&i===b-1)}));
  s.querySelectorAll(":scope>h2,:scope>h2+.sub").forEach(e=>e.classList.toggle("off",a>0));
  $("#hello").classList.toggle("off",step>0||a>0);
  [["#s0>.sec",".qs"],["#s0>.qs",".qs"],["#sum","#sum"]].forEach(([q,box])=>$(q).classList.toggle("off",![...document.querySelectorAll(box+">*")].some(e=>!e.classList.contains("off"))))}
 function paginate(){
- const n=units(step).length,root=document.documentElement,nav=$(".nav");pages=[];
+ const n=units(step).length,root=document.documentElement,nav=$(".nav");pages=[];root.style.setProperty("--x","0px");
  root.classList.add("measure");
  const pad=parseFloat(getComputedStyle($("main")).paddingBottom);
  const fits=()=>$("#app").getBoundingClientRect().bottom+scrollY+pad<=innerHeight;
  for(let a=0;a<n;){let b=a+1;paint(a,b);while(b<n){paint(a,b+1);if(!fits())break;b++}pages.push([a,b]);a=b}
  root.classList.remove("measure")}
+// השטח שנשאר פנוי מתחלק שווה בין השורות, כדי שהמסך ייראה מלא ומאוזן
+function spread(){
+ const root=document.documentElement;root.style.setProperty("--x","0px");if(step===2)return;
+ root.classList.add("measure");
+ const free=innerHeight-parseFloat(getComputedStyle($("main")).paddingBottom)-$("#app").getBoundingClientRect().bottom-scrollY,k=pages[pg][1]-pages[pg][0];
+ root.classList.remove("measure");
+ root.style.setProperty("--x",Math.max(0,Math.min(14,Math.floor(free/(2*k+1))))+"px")}
 function turn(p,focus){
- pg=Math.max(0,Math.min(pages.length-1,p));paint();
+ pg=Math.max(0,Math.min(pages.length-1,p));paint();spread();
  const last=pg===pages.length-1;
  $("#back").classList.toggle("hide",step===0&&pg===0);
  $("#next").classList.toggle("hide",step===2&&last);
@@ -621,7 +643,7 @@ function show(n,atEnd,focus){
  paginate();turn(atEnd?pages.length-1:0,focus);
 }
 $("#next").onclick=()=>{
- if(step===0&&!validate0())return;
+ if(step===0&&!validate0()){document.documentElement.style.setProperty("--x","0px");return}
  if(step===1){const [a,b]=pages[pg],miss=visible().slice(a,b).filter(d=>!done(d));if(miss.length){toast(miss.length===1?"נשאר מסמך אחד במסך הזה — להעלות או לסמן ״חסר״":"נשארו "+miss.length+" מסמכים במסך הזה — להעלות או לסמן ״חסר״");return}}
  if(pg<pages.length-1)turn(pg+1,true);else show(step+1,false,true)};
 $("#back").onclick=()=>{if(pg>0)turn(pg-1);else show(step-1,true)};
