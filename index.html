@@ -328,6 +328,40 @@ h2{font-size:25px}.sub{font-size:15.5px;line-height:1.4;margin-bottom:0}#hello{f
 @media(min-width:701px) and (max-width:1420px){.person label{font-size:14.5px;letter-spacing:-.01em}}
 @media(min-width:1200px){.top,main,.nav{--g:48px}}
 @media(max-width:700px){.top,main,.nav{--g:16px}.top .bsd{top:0}}
+/* ===== צורות עגולות, שאלות צפופות וקוביות התקדמות ===== */
+:root{--r:14px}
+.yn button,.stepper button,.stepper input,.btn,.small,.tag{border-radius:999px!important}
+.doc,.sum,.fee,.fee-c,.terms,.drop,.file,#hello,.q.sub2{border-radius:18px!important}
+.fee{border-top:0}.drop{border-radius:999px!important}
+.q.sub2{border:0!important;margin:2px 0 8px}
+.yn.mini button{padding:0}
+.q:has(+.cond:not(.hide):not(.off)){border-bottom-color:transparent!important}
+.stepper input{padding:0!important}
+.qs .q:not(.sub2){padding-block:calc(8px + var(--x,0px))}
+.yn button{min-height:42px;padding-block:5px}.stepper button,.stepper input{height:42px}.stepper button{width:42px}
+.q.pair{flex-wrap:nowrap;gap:0 36px}
+.half{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:7px 12px}
+.half .qt{flex:0 1 auto}
+.q.pair .qt::before,.measure .q.pair .qt::before{content:none!important}
+.q.pair .half:has(.sel) .qt::before{content:"✓"!important}
+.bar{display:none}
+.steps{display:flex;align-items:center;gap:14px;margin:2px 0 16px;padding-top:0}
+button.stp{appearance:none;background:none;border:0;margin:0;padding:4px 0;font-family:inherit;line-height:inherit;cursor:default;flex:none}
+button.stp.can{cursor:pointer}
+button.stp.can:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.cubes{flex:1 1 0;min-width:0;display:flex;justify-content:center;gap:6px}
+.cubes i{position:relative;flex:0 1 14px;height:14px;min-width:3px;border-radius:4px;background:var(--line);transition:background .25s,transform .25s}
+.cubes i.full{background:var(--gold)}
+.cubes i.now{background:var(--main);transform:scale(1.2)}
+.cubes i.can{cursor:pointer}.cubes i.can::after{content:"";position:absolute;inset:-12px -3px}
+@media(min-width:701px) and (max-height:800px){.steps{margin-bottom:8px}.qs .q:not(.sub2){padding-block:calc(5px + var(--x,0px))}.yn button{min-height:40px}}
+@media(max-width:700px){
+.steps{gap:7px;margin-bottom:8px}.stp{gap:5px}.cubes{gap:3px}.cubes i{flex-basis:8px;height:8px;border-radius:3px}
+.qs .q:not(.sub2){padding-block:calc(7px + var(--x,0px))}
+.q.pair{gap:0 14px}.half{flex-direction:column;align-items:stretch}
+.half .yn button{min-width:0!important}
+.q.sub2{padding:9px 14px}}
+@media(max-width:700px) and (max-height:600px){.qs .q:not(.sub2){padding-block:calc(5px + var(--x,0px))}}
 </style>
 </head>
 <body>
@@ -341,7 +375,7 @@ h2{font-size:25px}.sub{font-size:15.5px;line-height:1.4;margin-bottom:0}#hello{f
 <main><div class="wrap">
 <div class="card" id="app">
 <p class="sub hide" id="hello" style="font-weight:600;color:var(--main2)"></p>
-<div class="steps" id="steps"><div class="stp">פרטים</div><div class="stp">מסמכים</div><div class="stp">שליחה</div></div>
+<div class="steps" id="steps"><button type="button" class="stp">פרטים</button><span class="cubes" aria-hidden="true"></span><button type="button" class="stp">מסמכים</button><span class="cubes" aria-hidden="true"></span><button type="button" class="stp">שליחה</button></div>
 <div class="bar"><i id="bar"></i></div>
 
 <!-- שלב 1 -->
@@ -371,8 +405,7 @@ h2{font-size:25px}.sub{font-size:15.5px;line-height:1.4;margin-bottom:0}#hello{f
 <div class="q"><div class="qt">האם הגשת כבר פעם בקשה לסיוע בשכר דירה?</div><div class="yn " data-k="used" data-opts="כן|לא|עבר לחקירה|סורב"></div></div>
 <div class="q sub2 cond hide" data-if="used=כן|עבר לחקירה|סורב"><div class="qt" style="font-weight:400">את המסמכים שהוגשו מעלים בשלב הבא.</div></div>
 <div class="q sub2 cond hide" data-if="used=עבר לחקירה|סורב"><label class="qt" for="reason">מה הסיבה?</label><textarea id="reason" rows="2"></textarea></div>
-<div class="q"><div class="qt">בעל עובד</div><div class="yn " data-k="husbandWorks"></div></div>
-<div class="q"><div class="qt">אישה עובדת</div><div class="yn " data-k="wifeWorks"></div></div>
+<div class="q pair"><div class="half"><div class="qt">בעל עובד</div><div class="yn" data-k="husbandWorks"></div></div><div class="half"><div class="qt">אישה עובדת</div><div class="yn" data-k="wifeWorks"></div></div></div>
 <div class="q"><div class="qt">דירה בבניה</div><div class="yn " data-k="building"></div></div>
 <div class="q sub2 cond hide" data-if="building=לא"><div class="qt" style="font-weight:400">בקרוב הרבה ...</div></div>
 <div class="q sub2 cond hide" data-if="building=כן"><label class="qt" for="buildDate">תאריך אכלוס</label><input id="buildDate" type="date"></div>
@@ -624,18 +657,46 @@ function spread(){
  root.classList.add("measure");
  const free=innerHeight-parseFloat(getComputedStyle($("main")).paddingBottom)-$("#app").getBoundingClientRect().bottom-scrollY,k=pages[pg][1]-pages[pg][0];
  root.classList.remove("measure");
- root.style.setProperty("--x",Math.max(0,Math.min(14,Math.floor(free/(2*k+1))))+"px")}
+ root.style.setProperty("--x",Math.max(0,Math.min(step===0&&$(".qs").offsetParent?6:14,Math.floor(free/(2*k+1))))+"px")}
 function turn(p,focus){
  pg=Math.max(0,Math.min(pages.length-1,p));paint();spread();
  const last=pg===pages.length-1;
  $("#back").classList.toggle("hide",step===0&&pg===0);
  $("#next").classList.toggle("hide",step===2&&last);
  $("#next").textContent=step===1&&last?"לסיכום":"המשך";
- prog();window.scrollTo(0,0);
+ prog();track();window.scrollTo(0,0);
  const s=$("#s"+step);s.classList.remove("pgin");void s.offsetWidth;s.classList.add("pgin");
  // במחשב הסמן כבר עומד בתיבה הראשונה; בטלפון לא, כדי שהמקלדת לא תקפוץ
  if(focus&&step===0&&matchMedia("(hover:hover) and (pointer:fine)").matches){const f=[...s.querySelectorAll("input:not([type=hidden]),.yn button")].find(e=>e.offsetParent&&!e.disabled);if(f)f.focus({preventScroll:true})}
 }
+// למעלה: קובייה לכל מסך, ולחיצה על שלב או על קובייה חוזרת אליו. קדימה אפשר רק עד המקום שכבר הגיעו אליו
+let far=S.sentAt?2:0,farU=[0,0,0],cnt=[5,5,1];
+const sent=()=>$("#s2").classList.contains("sent"),busy=()=>$("#send").disabled&&!sent();
+function track(){
+ far=Math.max(far,step);farU[step]=Math.max(farU[step],pages[pg][0]);cnt[step]=pages.length;
+ document.querySelectorAll(".stp").forEach((e,i)=>{const can=i!==step&&i<=far;e.classList.toggle("can",can);e.setAttribute("aria-disabled",!can&&i!==step);if(i===step)e.setAttribute("aria-current","step");else e.removeAttribute("aria-current")});
+ document.querySelectorAll(".cubes").forEach((c,n)=>{
+  const P=cnt[n],N=Math.min(P,innerWidth>700?12:6);c.textContent="";
+  const at=n<step?N:n>step?-1:Math.floor(pg*N/P);
+  for(let j=0;j<N;j++){const b=document.createElement("i"),p=Math.floor(j*P/N);
+   if(j<at)b.className="full";else if(j===at)b.className="now";
+   const can=n<step||(n===step&&j!==at&&pages[p][0]<=farU[n]);
+   if(can){b.classList.add("can");b.onclick=()=>go(n,p)}c.appendChild(b)}})}
+function go(n,p){
+ if(busy())return;
+ if(sent())$("#again").onclick();
+ if(n===step){if(p===undefined||p===pg)return;if(p>pg&&!okHere())return;return turn(p,true)}
+ if(n>step){
+  if(n>far||!okHere())return;
+  if(n===2){renderDocs();const m=visible().findIndex(d=>!done(d));
+   if(m>=0){if(step!==1)show(1);turn(pages.findIndex(([a,b])=>m>=a&&m<b));toast("נשארו מסמכים — להעלות או לסמן ״חסר״");return}}}
+ show(n);if(p)turn(p)}
+// בדיקת המסך הנוכחי לפני שמתקדמים
+function okHere(){
+ if(step===0&&!validate0()){document.documentElement.style.setProperty("--x","0px");return false}
+ if(step===1){const [a,b]=pages[pg],miss=visible().slice(a,b).filter(d=>!done(d));if(miss.length){toast(miss.length===1?"נשאר מסמך אחד במסך הזה — להעלות או לסמן ״חסר״":"נשארו "+miss.length+" מסמכים במסך הזה — להעלות או לסמן ״חסר״");return false}}
+ return true}
+document.querySelectorAll(".stp").forEach((e,i)=>e.onclick=()=>go(i,i===step?0:undefined));
 function show(n,atEnd,focus){
  step=n;
  [0,1,2].forEach(i=>$("#s"+i).classList.toggle("hide",i!==n));
@@ -645,8 +706,7 @@ function show(n,atEnd,focus){
  paginate();turn(atEnd?pages.length-1:0,focus);
 }
 $("#next").onclick=()=>{
- if(step===0&&!validate0()){document.documentElement.style.setProperty("--x","0px");return}
- if(step===1){const [a,b]=pages[pg],miss=visible().slice(a,b).filter(d=>!done(d));if(miss.length){toast(miss.length===1?"נשאר מסמך אחד במסך הזה — להעלות או לסמן ״חסר״":"נשארו "+miss.length+" מסמכים במסך הזה — להעלות או לסמן ״חסר״");return}}
+ if(!okHere())return;
  if(pg<pages.length-1)turn(pg+1,true);else show(step+1,false,true)};
 $("#back").onclick=()=>{if(pg>0)turn(pg-1);else show(step-1,true)};
 // שינוי גודל חלון או סיבוב הטלפון: מחלקים מחדש ונשארים באותו מקום (לא בזמן הקלדה, כשהמקלדת פתוחה)
